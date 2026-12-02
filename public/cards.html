@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Visiting Cards — EkPal.in &amp; KinlyPal.com</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .cards-stage {
+      display: grid;
+      gap: 32px;
+    }
+    .pair-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+    }
+    .vc-card {
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 3.5 / 2;
+      border-radius: 12px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 22px 48px rgba(15, 22, 18, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    /* EkPal: Matte Obsidian Executive Minimalism (Jobs / Zuckerberg inspired) */
+    .vc-ekpal-front {
+      background: #0f1412;
+      color: #f6f3ec;
+      border: 1px solid #26312c;
+    }
+    .vc-ekpal-front::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #c86446, #d99b38, #1f5142);
+    }
+    .vc-ekpal-back {
+      background: #faf7f0;
+      color: #0f1412;
+      border: 1px solid #ddd5c7;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    /* KinlyPal: Museum White Executive Minimalism (Larry Page inspired) */
+    .vc-kinly-front {
+      background: #ffffff;
+      color: #131e19;
+      border: 1px solid #dfe5e1;
+    }
+    .vc-kinly-front::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1f5142 0%, #1f5142 40%, #c86446 40%, #c86446 72%, #d99b38 72%, #d99b38 100%);
+    }
+    .vc-kinly-back {
+      background: #14362b;
+      color: #f6f3ec;
+      border: 1px solid #1f5142;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .vc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vc-logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .vc-center {
+      margin: auto 0;
+    }
+    .vc-name {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .vc-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-top: 4px;
+      color: #d99b38;
+    }
+    .vc-kinly-front .vc-role {
+      color: #1f5142;
+    }
+    .vc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      font-size: 0.72rem;
+      line-height: 1.48;
+      opacity: 0.88;
+    }
+    .vc-bottom-right {
+      text-align: right;
+      opacity: 0.78;
+    }
+    .qr-pill {
+      background: #ffffff;
+      padding: 7px;
+      border-radius: 10px;
+      display: inline-flex;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+    .vc-back-url {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .vc-back-sub {
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+    @media (max-width: 860px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .studio-grid { display: block; }
+      .vc-card {
+        width: 3.5in;
+        height: 2in;
+        max-width: none;
+        box-shadow: none;
+        break-inside: avoid;
+        margin-bottom: 14px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="/">
+        <span>Executive Visiting Cards Studio</span>
+      </a>
+      <div class="cta-row">
+        <a class="btn btn-secondary" href="/">Back to Website</a>
+        <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF (3.5" × 2")</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 30px 22px 64px;">
+    <div class="studio-grid">
+      <aside class="card no-print">
+        <h2 style="margin-top:0;">Your Card Details</h2>
+        <p class="muted" style="font-size:0.88rem;">Sleek, luxury-minimalist cards with QR codes &amp; vector <code>.SVG</code> export for Indian print shops.</p>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="vcName">Full Name</label>
+          <input id="vcName" value="Amit Pandey" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="vcTitle">Title</label>
+          <input id="vcTitle" value="Founder & CEO" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="vcPhone">Phone / WhatsApp</label>
+          <input id="vcPhone" value="+91 92175 45701" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="vcCity">City</label>
+          <input id="vcCity" value="Noida · Delhi-NCR" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="vcEkpalEmail">EkPal Email</label>
+          <input id="vcEkpalEmail" value="hello@ekpal.in" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="vcKinlyEmail">KinlyPal Email</label>
+          <input id="vcKinlyEmail" value="hello@kinlypal.com" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="vcInsta">Instagram Handle</label>
+          <input id="vcInsta" value="@kinlypal" />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="vcTwitter">X (Twitter) Handle</label>
+          <input id="vcTwitter" value="@kinlypal" />
+        </div>
+        <div style="display:grid; gap:8px;">
+          <button class="btn btn-secondary" type="button" onclick="downloadCardSvg('ekpal-front')">Download EkPal Front (.SVG)</button>
+          <button class="btn btn-secondary" type="button" onclick="downloadCardSvg('ekpal-back')">Download EkPal Back QR (.SVG)</button>
+          <button class="btn btn-secondary" type="button" onclick="downloadCardSvg('kinly-front')">Download KinlyPal Front (.SVG)</button>
+          <button class="btn btn-secondary" type="button" onclick="downloadCardSvg('kinly-back')">Download KinlyPal Back QR (.SVG)</button>
+        </div>
+      </aside>
+
+      <div class="cards-stage">
+        <div>
+          <h2 class="no-print" style="margin:0 0 12px;">1. EkPal — Matte Obsidian Executive Edition</h2>
+          <div class="pair-row">
+            <div class="vc-card vc-ekpal-front">
+              <div class="vc-top">
+                <div class="vc-logo-lockup">
+                  <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#1f5142"/>
+                    <circle cx="12" cy="14" r="4" fill="#f6f3ec"/>
+                    <circle cx="20" cy="14" r="4" fill="#e89a78"/>
+                    <path d="M8 24c2-4 14-4 16 0" stroke="#f6f3ec" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                  <span>EkPal</span>
+                </div>
+                <span style="font-size:0.72rem; letter-spacing:0.12em; opacity:0.65;">INDIA</span>
+              </div>
+              <div class="vc-center">
+                <div class="vc-name" data-bind="name">Amit Pandey</div>
+                <div class="vc-role" data-bind="title">Founder &amp; CEO</div>
+              </div>
+              <div class="vc-bottom">
+                <div>
+                  <div data-bind="ekpalEmail">hello@ekpal.in</div>
+                  <div data-bind="phone">+91 92175 45701</div>
+                </div>
+                <div class="vc-bottom-right">
+                  <div data-bind="city">Noida · Delhi-NCR</div>
+                  <div>IG <span data-bind="insta">@kinlypal</span> · X <span data-bind="twitter">@kinlypal</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vc-card vc-ekpal-back">
+              <div class="qr-pill" id="qrEkpal"></div>
+              <div class="vc-back-url">ekpal.in</div>
+              <div class="vc-back-sub">Trusted Human Companionship · Scan to Connect</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="no-print" style="margin:0 0 12px;">2. KinlyPal — Crisp Silicon Valley Executive Edition</h2>
+          <div class="pair-row">
+            <div class="vc-card vc-kinly-front">
+              <div class="vc-top">
+                <div class="vc-logo-lockup">
+                  <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#edf4f1"/>
+                    <circle cx="12" cy="14" r="4" fill="#1f5142"/>
+                    <circle cx="20" cy="14" r="4" fill="#c86446"/>
+                    <path d="M8 24c2-4 14-4 16 0" stroke="#1f5142" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                  <span>KinlyPal</span>
+                </div>
+                <span style="font-size:0.72rem; letter-spacing:0.12em; color:#526158;">GLOBAL</span>
+              </div>
+              <div class="vc-center">
+                <div class="vc-name" data-bind="name">Amit Pandey</div>
+                <div class="vc-role" data-bind="title">Founder &amp; CEO</div>
+              </div>
+              <div class="vc-bottom" style="color:#304038;">
+                <div>
+                  <div data-bind="kinlyEmail">hello@kinlypal.com</div>
+                  <div data-bind="phone">+91 92175 45701</div>
+                </div>
+                <div class="vc-bottom-right">
+                  <div>New Delhi NCR · Worldwide</div>
+                  <div>IG <span data-bind="insta">@kinlypal</span> · X <span data-bind="twitter">@kinlypal</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vc-card vc-kinly-back">
+              <div class="qr-pill" id="qrKinly"></div>
+              <div class="vc-back-url" style="color:#e89a78;">kinlypal.com</div>
+              <div class="vc-back-sub">Global Virtual Companions &amp; Family Care</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/qr.js"></script>
+  <script>
+    function syncCards() {
+      const vals = {
+        name: document.getElementById("vcName").value || "Amit Pandey",
+        title: document.getElementById("vcTitle").value || "Founder & CEO",
+        phone: document.getElementById("vcPhone").value || "+91 92175 45701",
+        city: document.getElementById("vcCity").value || "Noida · Delhi-NCR",
+        ekpalEmail: document.getElementById("vcEkpalEmail").value || "hello@ekpal.in",
+        kinlyEmail: document.getElementById("vcKinlyEmail").value || "hello@kinlypal.com",
+        insta: document.getElementById("vcInsta").value || "@kinlypal",
+        twitter: document.getElementById("vcTwitter").value || "@kinlypal",
+      };
+      Object.entries(vals).forEach(([k, v]) => {
+        document.querySelectorAll(`[data-bind="${k}"]`).forEach((el) => (el.textContent = v));
+      });
+    }
+
+    ["vcName", "vcTitle", "vcPhone", "vcCity", "vcEkpalEmail", "vcKinlyEmail", "vcInsta", "vcTwitter"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", syncCards);
+    });
+
+    document.getElementById("qrEkpal").innerHTML = window.renderQrSvg("https://ekpal.in", "#0f1412", "#ffffff", 98);
+    document.getElementById("qrKinly").innerHTML = window.renderQrSvg("https://kinlypal.com", "#14362b", "#ffffff", 98);
+    syncCards();
+
+    function escXml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function downloadCardSvg(kind) {
+      const name = escXml(document.getElementById("vcName").value || "Amit Pandey");
+      const title = escXml((document.getElementById("vcTitle").value || "Founder & CEO").toUpperCase());
+      const phone = escXml(document.getElementById("vcPhone").value || "+91 92175 45701");
+      const city = escXml(document.getElementById("vcCity").value || "Noida · Delhi-NCR");
+      const ekpalEmail = escXml(document.getElementById("vcEkpalEmail").value || "hello@ekpal.in");
+      const kinlyEmail = escXml(document.getElementById("vcKinlyEmail").value || "hello@kinlypal.com");
+      const insta = escXml(document.getElementById("vcInsta").value || "@kinlypal");
+      const twitter = escXml(document.getElementById("vcTwitter").value || "@kinlypal");
+
+      let inner = "";
+      if (kind === "ekpal-front") {
+        inner = `<rect width="1050" height="600" fill="#0f1412"/>
+          <rect width="1050" height="8" fill="#c86446"/>
+          <rect x="64" y="54" width="44" height="44" rx="11" fill="#1f5142"/>
+          <circle cx="80" cy="73" r="5" fill="#f6f3ec"/><circle cx="92" cy="73" r="5" fill="#e89a78"/>
+          <path d="M74 87c3-6 21-6 24 0" fill="none" stroke="#f6f3ec" stroke-width="3" stroke-linecap="round"/>
+          <text x="124" y="86" font-family="Helvetica,Arial,sans-serif" font-size="32" font-weight="800" fill="#f6f3ec">EkPal</text>
+          <text x="986" y="84" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="20" letter-spacing="3" fill="#9ea8a2">INDIA</text>
+          <text x="64" y="300" font-family="Helvetica,Arial,sans-serif" font-size="52" font-weight="800" fill="#f6f3ec">${name}</text>
+          <text x="64" y="346" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#d99b38">${title}</text>
+          <text x="64" y="492" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#e5e1d8">${ekpalEmail}</text>
+          <text x="64" y="532" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#e5e1d8">${phone}</text>
+          <text x="986" y="492" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#b7c0ba">${city}</text>
+          <text x="986" y="532" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#b7c0ba">IG ${insta} · X ${twitter}</text>`;
+      } else if (kind === "ekpal-back") {
+        const rawQr = window.renderQrSvg("https://ekpal.in", "#0f1412", "#ffffff", 260);
+        const vb = (rawQr.match(/viewBox="([^"]+)"/) || [])[1] || "0 0 29 29";
+        const qr = rawQr.replace(/^<svg[^>]*>|<\/svg>$/g, "");
+        inner = `<rect width="1050" height="600" fill="#faf7f0"/>
+          <rect x="380" y="96" width="290" height="290" rx="18" fill="#ffffff" stroke="#ddd5c7" stroke-width="2"/>
+          <svg x="395" y="111" width="260" height="260" viewBox="${vb}">${qr}</svg>
+          <text x="525" y="446" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="800" letter-spacing="3" fill="#0f1412">EKPAL.IN</text>
+          <text x="525" y="486" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#526158">Trusted Human Companionship · Scan to Connect</text>`;
+      } else if (kind === "kinly-front") {
+        inner = `<rect width="1050" height="600" fill="#ffffff"/>
+          <rect y="588" width="420" height="12" fill="#1f5142"/><rect x="420" y="588" width="336" height="12" fill="#c86446"/><rect x="756" y="588" width="294" height="12" fill="#d99b38"/>
+          <rect x="64" y="54" width="44" height="44" rx="11" fill="#edf4f1"/>
+          <circle cx="80" cy="73" r="5" fill="#1f5142"/><circle cx="92" cy="73" r="5" fill="#c86446"/>
+          <path d="M74 87c3-6 21-6 24 0" fill="none" stroke="#1f5142" stroke-width="3" stroke-linecap="round"/>
+          <text x="124" y="86" font-family="Helvetica,Arial,sans-serif" font-size="32" font-weight="800" fill="#131e19">KinlyPal</text>
+          <text x="986" y="84" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="20" letter-spacing="3" fill="#526158">GLOBAL</text>
+          <text x="64" y="300" font-family="Helvetica,Arial,sans-serif" font-size="52" font-weight="800" fill="#131e19">${name}</text>
+          <text x="64" y="346" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#1f5142">${title}</text>
+          <text x="64" y="492" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#304038">${kinlyEmail}</text>
+          <text x="64" y="532" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#304038">${phone}</text>
+          <text x="986" y="492" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#526158">New Delhi NCR · Worldwide</text>
+          <text x="986" y="532" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#526158">IG ${insta} · X ${twitter}</text>`;
+      } else {
+        const rawQr = window.renderQrSvg("https://kinlypal.com", "#14362b", "#ffffff", 260);
+        const vb = (rawQr.match(/viewBox="([^"]+)"/) || [])[1] || "0 0 29 29";
+        const qr = rawQr.replace(/^<svg[^>]*>|<\/svg>$/g, "");
+        inner = `<rect width="1050" height="600" fill="#14362b"/>
+          <rect x="380" y="96" width="290" height="290" rx="18" fill="#ffffff"/>
+          <svg x="395" y="111" width="260" height="260" viewBox="${vb}">${qr}</svg>
+          <text x="525" y="446" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="800" letter-spacing="3" fill="#e89a78">KINLYPAL.COM</text>
+          <text x="525" y="486" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#dce6e1">Global Virtual Companions &amp; Family Care</text>`;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="3.5in" height="2in" viewBox="0 0 1050 600">${inner}</svg>`;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${kind}-executive-card.svg`;
+      a.click();
+    }
+  </script>
+</body>
+</html>

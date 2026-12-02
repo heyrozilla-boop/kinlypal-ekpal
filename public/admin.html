@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — EkPal.in &amp; KinlyPal.com</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="admin-header">
+      <div>
+        <h1 style="margin-bottom: 4px; font-size: 1.85rem;">EkPal &amp; KinlyPal Full CMS Backend</h1>
+        <p class="muted" style="margin: 0;">Edit menu labels, hero copy, numbers, service categories, 30s explainer video scripts, plans, buddies, and FAQs.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-secondary" href="/" style="color:var(--navy); border-color:var(--border);">View Live Website</a>
+        <a class="btn btn-secondary" href="/cards.html" style="color:var(--navy); border-color:var(--border);">Visiting Cards</a>
+        <button class="btn btn-secondary" id="logoutBtn" style="display: none; color:var(--navy); border-color:var(--border);">Logout</button>
+      </div>
+    </div>
+
+    <section id="loginCard" class="card" style="max-width: 440px; padding: 28px;">
+      <h2 style="margin-top:0;">Admin Sign In</h2>
+      <p class="muted">Default PIN is <strong>1234</strong>. Change it under Admin PIN after signing in.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="pinInput">Admin PIN</label>
+          <input id="pinInput" type="password" required placeholder="Enter PIN" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="margin-top: 14px; width: 100%;">Unlock Admin Panel</button>
+        <div class="status-msg" id="loginStatus"></div>
+      </form>
+    </section>
+
+    <div id="dashboard" style="display: none;">
+      <div id="backendModeNotice" class="safety-banner" style="display: none; margin-bottom: 16px;"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-admin-tab="bookings">📋 Bookings (<span id="bookingCount">0</span>)</button>
+        <button class="tab-btn" data-admin-tab="brands">🌐 Menus &amp; Brand Copy</button>
+        <button class="tab-btn" data-admin-tab="categories">🎬 Categories &amp; 30s Scripts</button>
+        <button class="tab-btn" data-admin-tab="plans">💳 Plans &amp; Pricing</button>
+        <button class="tab-btn" data-admin-tab="buddies">🤝 Buddies</button>
+        <button class="tab-btn" data-admin-tab="faqs">❓ FAQs &amp; Safety</button>
+        <button class="tab-btn" data-admin-tab="automations">📩 Templates &amp; Subscribers</button>
+        <button class="tab-btn" data-admin-tab="security">🔒 Admin PIN</button>
+      </div>
+
+      <div id="adminSaveBanner" class="status-msg" style="margin-bottom: 16px;"></div>
+
+      <section class="card" data-panel="bookings">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h2 style="margin: 0;">Customer Inquiries &amp; Bookings</h2>
+          <div class="cta-row">
+            <button class="btn btn-secondary" id="refreshBookingsBtn" type="button">Refresh</button>
+            <button class="btn btn-primary" id="exportCsvBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Brand</th>
+                <th>Name &amp; Contact</th>
+                <th>City / Category</th>
+                <th>Mode / Plan</th>
+                <th>Notes</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" data-panel="brands" style="display: none;">
+        <h2 style="margin-top: 0;">Edit Navigation Menu Labels &amp; Brand Details</h2>
+        <div class="card-grid" id="navEditors" style="margin-bottom: 18px;"></div>
+        <div class="card-grid" id="brandEditors"></div>
+        <button class="btn btn-primary" id="saveBrandsBtn" type="button" style="margin-top: 16px;">Save Menus &amp; Brand Changes</button>
+      </section>
+
+      <section class="card" data-panel="categories" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <h2 style="margin: 0;">Edit Service Categories &amp; 30s Explainer Scripts</h2>
+          <button class="btn btn-secondary" id="addCategoryBtn" type="button">+ Add Category</button>
+        </div>
+        <div class="card-grid" id="categoryEditors"></div>
+        <button class="btn btn-primary" id="saveCategoriesBtn" type="button" style="margin-top: 16px;">Save Categories &amp; Scripts</button>
+      </section>
+
+      <section class="card" data-panel="plans" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <h2 style="margin: 0;">Edit Plans, Pricing &amp; Payment Gateways</h2>
+          <button class="btn btn-secondary" id="addPlanBtn" type="button">+ Add Plan</button>
+        </div>
+        <div class="card-grid" id="planEditors"></div>
+        <div class="card" id="paymentEditors" style="margin-top: 18px;"></div>
+        <button class="btn btn-primary" id="savePlansBtn" type="button" style="margin-top: 16px;">Save Plans &amp; Payment Settings</button>
+      </section>
+
+      <section class="card" data-panel="buddies" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <h2 style="margin: 0;">Edit Verified Buddies</h2>
+          <button class="btn btn-secondary" id="addBuddyBtn" type="button">+ Add Buddy</button>
+        </div>
+        <div class="card-grid" id="buddyEditors"></div>
+        <button class="btn btn-primary" id="saveBuddiesBtn" type="button" style="margin-top: 16px;">Save Buddies</button>
+      </section>
+
+      <section class="card" data-panel="faqs" style="display: none;">
+        <h2 style="margin-top: 0;">Safety Disclaimer &amp; FAQs</h2>
+        <div class="card-grid" style="margin-bottom: 16px;">
+          <div class="field">
+            <label for="disclaimerEnInput">Disclaimer (English)</label>
+            <textarea id="disclaimerEnInput" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="disclaimerHiInput">Disclaimer (Hindi)</label>
+            <textarea id="disclaimerHiInput" rows="3"></textarea>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="margin: 0;">FAQs</h3>
+          <button class="btn btn-secondary" id="addFaqBtn" type="button">+ Add FAQ</button>
+        </div>
+        <div class="faq-list" id="faqEditors"></div>
+        <button class="btn btn-primary" id="saveFaqsBtn" type="button" style="margin-top: 16px;">Save Disclaimer &amp; FAQs</button>
+      </section>
+
+      <section class="card" data-panel="automations" style="display: none;">
+        <h2 style="margin-top: 0;">Automated Event Templates (Email, SMS &amp; WhatsApp)</h2>
+        <p class="muted" style="margin-top: 0;">Placeholders supported: <code>{{name}}</code>, <code>{{brand}}</code>, <code>{{category}}</code>, <code>{{plan}}</code>, <code>{{phone}}</code>, <code>{{whatsapp}}</code>, <code>{{supportEmail}}</code>.</p>
+        <div class="card-grid" id="templateEditors" style="margin-bottom: 18px;"></div>
+        <button class="btn btn-primary" id="saveTemplatesBtn" type="button" style="margin-bottom: 24px;">Save Message Templates</button>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <h3 style="margin: 0;">Newsletter Subscribers (<span id="subscriberCount">0</span>)</h3>
+          <button class="btn btn-secondary" id="exportSubCsvBtn" type="button">Export Subscribers CSV</button>
+        </div>
+        <div class="table-wrap" style="margin-bottom: 22px;">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Brand</th><th>Name</th><th>Email</th><th>WhatsApp</th><th>Lang</th></tr>
+            </thead>
+            <tbody id="subscribersBody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin: 0 0 10px;">Recent Auto-Notification Dispatch Logs (<span id="logCount">0</span>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Event</th><th>Channel</th><th>Recipient</th><th>Subject / Message</th><th>Status</th></tr>
+            </thead>
+            <tbody id="logsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" data-panel="security" style="display: none; max-width: 460px;">
+        <h2 style="margin-top: 0;">Change Admin PIN</h2>
+        <form id="pinForm">
+          <div class="field">
+            <label for="newPinInput">New PIN (min 4 characters)</label>
+            <input id="newPinInput" type="password" minlength="4" required />
+          </div>
+          <button class="btn btn-primary" type="submit" style="margin-top: 14px;">Update PIN</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="/config-default.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

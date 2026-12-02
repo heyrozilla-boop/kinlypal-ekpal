@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>K I N L Y P A L · Real Human Companionship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --white: #ffffff;
+    --gallery: #f7f8fc;
+    --ink: #111827;
+    --muted: #5a6578;
+    --fox-navy: #06112b;
+    --fox-cobalt: #0047cc;
+    --pixar-sky: #0ea5e9;
+    --sun-gold: #ffb703;
+    --sun-warm: #fb8500;
+    --border: #e5e9f2;
+    --wa: #16a34a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: "Montserrat", "Noto Sans Devanagari", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .shell { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+
+  /* ── PIXAR-INSPIRED AIRY STUDIO HEADER (ZERO NETFLIX RED BOX) ── */
+  header {
+    position: sticky; top: 0; z-index: 80;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .hdr {
+    max-width: 1320px; margin: 0 auto; padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  .brand { text-decoration: none; display: inline-flex; align-items: center; gap: 12px; color: var(--fox-navy); }
+  .brand-emblem { width: 38px; height: 38px; flex-shrink: 0; transition: transform 0.3s ease; }
+  .brand:hover .brand-emblem { transform: rotate(8deg) scale(1.08); }
+  .brand-word {
+    font-family: "Montserrat", sans-serif; font-size: 23px; font-weight: 800;
+    letter-spacing: -0.02em; text-transform: uppercase; color: var(--fox-navy);
+    line-height: 1;
+  }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a {
+    text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; transition: 0.16s;
+  }
+  nav a:hover { color: var(--fox-cobalt); }
+
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sw {
+    display: inline-flex; background: var(--gallery); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px;
+  }
+  .sw button {
+    border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; cursor: pointer; font-family: inherit;
+  }
+  .sw button.active { background: var(--fox-navy); color: #fff; }
+  .btn-studio {
+    text-decoration: none; background: var(--fox-cobalt); color: #fff;
+    padding: 10px 20px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; transition: 0.18s;
+    box-shadow: 0 8px 20px rgba(0, 71, 204, 0.25);
+  }
+  .btn-studio:hover { background: var(--fox-navy); transform: translateY(-1px); }
+
+  /* ── PIXAR FULL-BLEED STORYBOOK HERO CAROUSEL ── */
+  .hero {
+    position: relative; width: 100%; min-height: 82vh; overflow: hidden;
+    display: flex; align-items: flex-end; background: var(--fox-navy);
+  }
+  .hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    object-position: center 25%; transition: opacity 0.6s ease, transform 1.2s ease;
+  }
+  .hero-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(255, 183, 3, 0.28), transparent 45%),
+      linear-gradient(90deg, rgba(6, 17, 43, 0.9) 0%, rgba(6, 17, 43, 0.62) 45%, rgba(6, 17, 43, 0.12) 100%),
+      linear-gradient(180deg, rgba(6, 17, 43, 0.12) 0%, rgba(6, 17, 43, 0.85) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 3; width: 100%; max-width: 1320px; margin: 0 auto;
+    padding: 110px 28px 68px;
+  }
+  .hero-copy { max-width: 680px; color: #fff; }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255, 183, 3, 0.2); border: 1px solid rgba(255, 183, 3, 0.75);
+    color: #ffe082; font-size: 11.5px; font-weight: 800; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 6px 16px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: "Bebas Neue", "Noto Sans Devanagari", sans-serif;
+    font-size: clamp(48px, 6.8vw, 90px); line-height: 0.96; letter-spacing: 0.03em;
+    color: #fff; margin-bottom: 16px; text-shadow: 0 8px 34px rgba(6, 17, 43, 0.55);
+  }
+  .hero p { font-size: 16.5px; color: #e2e8f0; max-width: 580px; margin-bottom: 28px; font-weight: 500; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-gold {
+    text-decoration: none; border: 0; cursor: pointer; font-family: inherit;
+    background: linear-gradient(135deg, #ffb703, #fb8500); color: #06112b;
+    padding: 14px 28px; border-radius: 999px; font-size: 14px; font-weight: 800;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    box-shadow: 0 12px 30px rgba(251, 133, 0, 0.36); transition: 0.18s;
+  }
+  .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .btn-white {
+    border: 0; cursor: pointer; font-family: inherit;
+    background: #fff; color: var(--fox-navy); padding: 14px 26px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px;
+    transition: 0.18s;
+  }
+  .btn-white:hover { background: #f1f5f9; transform: translateY(-2px); }
+  .btn-glass {
+    text-decoration: none; background: rgba(255, 255, 255, 0.14); color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.55); padding: 13px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; backdrop-filter: blur(8px);
+  }
+  .slide-nav {
+    position: absolute; right: 32px; bottom: 32px; z-index: 4;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .s-dot {
+    width: 11px; height: 11px; border-radius: 999px; border: 0; cursor: pointer;
+    background: rgba(255, 255, 255, 0.4); transition: 0.25s;
+  }
+  .s-dot.active { width: 38px; background: var(--sun-gold); }
+
+  /* ── FOX ENTERTAINMENT ENERGETIC BROADCAST TICKER ── */
+  .fox-bar {
+    background: linear-gradient(90deg, #06112b 0%, #0047cc 50%, #06112b 100%);
+    color: #fff; padding: 14px 0; border-bottom: 3px solid var(--sun-gold);
+  }
+  .fox-bar-inner {
+    max-width: 1320px; margin: 0 auto; padding: 0 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .fox-bar-inner span { display: inline-flex; align-items: center; gap: 7px; }
+  .fox-bar-inner i { color: var(--sun-gold); font-style: normal; }
+
+  /* ── PIXAR GALLERY SHOWCASE (PURE WHITE, GENEROUS BREATHING ROOM) ── */
+  .pixar-sec { padding: 84px 0; background: var(--white); }
+  .pixar-head { text-align: center; max-width: 760px; margin: 0 auto 52px; }
+  .kicker {
+    display: inline-block; color: var(--fox-cobalt); font-size: 12px; font-weight: 800;
+    letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .pixar-head h2 {
+    font-family: "Bebas Neue", "Noto Sans Devanagari", sans-serif;
+    font-size: clamp(38px, 5vw, 66px); line-height: 1; color: var(--fox-navy); margin-bottom: 12px;
+  }
+  .pixar-head p { font-size: 15.5px; color: var(--muted); }
+
+  .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .story-card {
+    cursor: pointer; display: flex; flex-direction: column; transition: transform 0.26s ease;
+  }
+  .story-card:hover { transform: translateY(-6px); }
+  .story-frame {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
+    background: var(--gallery); box-shadow: 0 14px 36px rgba(6, 17, 43, 0.12);
+    margin-bottom: 16px;
+  }
+  .story-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .story-card:hover .story-frame img { transform: scale(1.07); }
+  .story-play-badge {
+    position: absolute; right: 14px; bottom: 14px;
+    background: rgba(6, 17, 43, 0.88); color: var(--sun-gold);
+    padding: 7px 14px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase; backdrop-filter: blur(6px);
+  }
+  .story-tag { font-size: 11px; font-weight: 800; color: var(--fox-cobalt); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
+  .story-card h3 { font-size: 19px; font-weight: 800; color: var(--fox-navy); margin-bottom: 6px; line-height: 1.25; }
+  .story-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* ── FOX ENTERTAINMENT ELECTRIC STUDIO BAND (WHO WE HELP + STATS) ── */
+  .fox-studio-sec {
+    background: radial-gradient(circle at 85% 15%, #0c2b75 0%, #06112b 58%, #030917 100%);
+    color: #fff; padding: 86px 0;
+  }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+  .stat-box {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 3px solid var(--sun-gold); border-radius: 16px; padding: 26px;
+  }
+  .stat-box strong {
+    display: block; font-family: "Bebas Neue", sans-serif; font-size: 54px; line-height: 1; color: var(--sun-gold);
+  }
+  .stat-box span { font-size: 13.5px; font-weight: 600; color: #dbeafe; }
+
+  .aud-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .aud-tab {
+    border: 1.5px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.06);
+    color: #fff; padding: 10px 22px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: 0.16s;
+  }
+  .aud-tab.active, .aud-tab:hover { background: var(--sun-gold); border-color: var(--sun-gold); color: var(--fox-navy); }
+  .aud-stage {
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 1.08fr 0.92fr;
+  }
+  .aud-copy { padding: 44px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .aud-copy h3 { font-family: "Bebas Neue", "Noto Sans Devanagari", sans-serif; font-size: 42px; line-height: 1.04; }
+  .aud-copy ul { list-style: none; display: grid; gap: 10px; font-size: 14.5px; color: #e2e8f0; }
+  .aud-stage img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; display: block; }
+
+  /* ── COMPANIONS & PLANS (CLEAN STUDIO GALLERY) ── */
+  .cast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 68px; }
+  .cast-card {
+    background: var(--gallery); border: 1px solid var(--border); border-radius: 22px;
+    padding: 30px; display: flex; gap: 20px; align-items: flex-start;
+  }
+  .cast-av {
+    width: 68px; height: 68px; border-radius: 18px;
+    background: linear-gradient(135deg, var(--fox-cobalt), var(--pixar-sky)); color: #fff;
+    font-family: "Bebas Neue", sans-serif; font-size: 34px; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .cast-card h3 { font-size: 21px; font-weight: 800; color: var(--fox-navy); }
+  .cast-role { color: var(--fox-cobalt); font-size: 12px; font-weight: 800; margin: 4px 0 8px; }
+  .cast-bio { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
+  .ver-tag { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
+
+  .plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .plan-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 32px; display: flex; flex-direction: column;
+    box-shadow: 0 12px 30px rgba(6, 17, 43, 0.05);
+  }
+  .plan-card.popular {
+    background: linear-gradient(170deg, #06112b 0%, #0d255e 100%); color: #fff;
+    border: 2px solid var(--sun-gold); box-shadow: 0 24px 52px rgba(6, 17, 43, 0.24);
+    transform: translateY(-4px);
+  }
+  .plan-tag {
+    width: fit-content; background: var(--gallery); color: var(--fox-cobalt);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .plan-card.popular .plan-tag { background: var(--sun-gold); color: var(--fox-navy); }
+  .plan-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+  .plan-price { font-family: "Bebas Neue", "Noto Sans Devanagari", sans-serif; font-size: 46px; line-height: 1.05; margin: 10px 0 14px; color: var(--fox-cobalt); }
+  .plan-card.popular .plan-price { color: var(--sun-gold); }
+  .plan-card ul { list-style: none; display: grid; gap: 9px; margin-bottom: 24px; flex: 1; font-size: 13.5px; }
+  .plan-card.popular ul { color: #dbeafe; }
+
+  /* ── BOOKING & PIXAR CLEAN FOOTER ── */
+  .book-sec { background: var(--gallery); padding: 78px 0; border-top: 1px solid var(--border); }
+  .book-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; align-items: start; }
+  .form-card { background: #fff; border-radius: 24px; padding: 32px; border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(6, 17, 43, 0.06); }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .f-full { grid-column: 1 / -1; }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--fox-navy); margin-bottom: 5px; }
+  input, select, textarea {
+    width: 100%; background: var(--gallery); border: 1.5px solid var(--border); color: var(--ink);
+    padding: 11px 14px; border-radius: 10px; font-size: 13.5px; font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--fox-cobalt); background: #fff; }
+
+  footer { background: var(--fox-navy); color: #cbd5e1; padding: 48px 0 58px; border-top: 4px solid var(--sun-gold); }
+  .ft-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+
+  /* ── STORY MODAL ── */
+  .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(6, 17, 43, 0.88); backdrop-filter: blur(10px); display: none; place-items: center; padding: 20px; }
+  .modal-bg.open { display: grid; }
+  .modal-box { width: 100%; max-width: 780px; background: #0b1636; color: #fff; border: 2px solid var(--sun-gold); border-radius: 22px; overflow: hidden; }
+  .modal-hero { position: relative; height: 250px; }
+  .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(6, 17, 43, 0.8); color: #fff; font-size: 18px; cursor: pointer; }
+  .modal-body { padding: 22px 28px 28px; }
+  .scene-list { display: grid; gap: 10px; margin: 16px 0 22px; }
+  .scene-item { background: rgba(255, 255, 255, 0.07); border-left: 4px solid var(--sun-gold); border-radius: 8px; padding: 11px 15px; }
+  .scene-item small { color: var(--sun-gold); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .scene-item p { font-size: 14px; margin-top: 3px; }
+
+  @media (max-width: 980px) {
+    nav { display: none; }
+    .story-grid, .stat-row, .aud-stage, .cast-grid, .plans-grid, .book-grid, .f-grid { grid-template-columns: 1fr; }
+    .brand-word { letter-spacing: -0.02em; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <a href="#" class="brand">
+      <!-- Bespoke Pixar-Inspired Warm Golden Beacon Emblem (Zero Netflix Box) -->
+      <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyBeacon" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#0047CC"/>
+          </linearGradient>
+          <linearGradient id="sunArc" x1="16" y1="12" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFD166"/>
+            <stop offset="100%" stop-color="#FB8500"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="29" fill="url(#skyBeacon)"/>
+        <path d="M18 39C21 28 28 22 39 22C34 29 33 36 37 45C29 45 22 43 18 39Z" fill="#FFFFFF" fill-opacity="0.95"/>
+        <circle cx="43" cy="21" r="7" fill="url(#sunArc)"/>
+      </svg>
+      <span class="brand-word" id="brand-word">KINLYPAL</span>
+    </a>
+    <nav id="nav-links"></nav>
+    <div class="hdr-right">
+      <div class="sw">
+        <button type="button" id="lang-en" class="active" onclick="setLang('en')">EN</button>
+        <button type="button" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
+      </div>
+      <div class="sw">
+        <button type="button" id="reg-global" class="active" onclick="setRegion('global')">KinlyPal ($)</button>
+        <button type="button" id="reg-in" onclick="setRegion('in')">EkPal (₹)</button>
+      </div>
+      <a href="#book" class="btn-studio" id="hdr-cta">Book Free Call</a>
+    </div>
+  </div>
+</header>
+
+<!-- FULL-BLEED PIXAR STORYBOOK HERO CAROUSEL -->
+<section class="hero">
+  <img id="hero-img" src="/images/hero-cinema.jpg?v=2" alt="" class="hero-img" />
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-pill" id="hero-pill"></span>
+      <h1 id="hero-title"></h1>
+      <p id="hero-sub"></p>
+      <div class="hero-btns">
+        <a href="#book" class="btn-gold" id="btn-book"></a>
+        <button type="button" class="btn-white" onclick="openStory(0)" id="btn-play"></button>
+        <a href="https://wa.me/919217545701" target="_blank" rel="noopener noreferrer" class="btn-glass" id="btn-wa"></a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav" id="slide-dots"></div>
+</section>
+
+<!-- FOX ENTERTAINMENT ENERGETIC BROADCAST BAR -->
+<div class="fox-bar">
+  <div class="fox-bar-inner" id="fox-bar"></div>
+</div>
+
+<!-- PIXAR GALLERY SHOWCASE: 6 STORYBOOK EXPERIENCES -->
+<section class="pixar-sec" id="stories">
+  <div class="shell">
+    <div class="pixar-head">
+      <span class="kicker" id="st-kicker"></span>
+      <h2 id="st-title"></h2>
+      <p id="st-sub"></p>
+    </div>
+    <div class="story-grid" id="story-grid"></div>
+  </div>
+</section>
+
+<!-- FOX ENTERTAINMENT ELECTRIC STUDIO BAND -->
+<section class="fox-studio-sec" id="who">
+  <div class="shell">
+    <div class="stat-row" id="stat-row"></div>
+    <span class="kicker" style="color:var(--sun-gold);" id="aud-kicker"></span>
+    <h2 style="font-family:'Bebas Neue','Noto Sans Devanagari',sans-serif;font-size:clamp(36px,4.8vw,60px);line-height:1;margin-bottom:22px;" id="aud-title"></h2>
+    <div class="aud-tabs" id="aud-tabs"></div>
+    <div class="aud-stage" id="aud-stage"></div>
+  </div>
+</section>
+
+<!-- COMPANIONS & TRANSPARENT PLANS -->
+<section class="pixar-sec" id="plans">
+  <div class="shell">
+    <div class="pixar-head" style="margin-bottom:36px;">
+      <span class="kicker" id="cast-kicker"></span>
+      <h2 id="cast-title"></h2>
+    </div>
+    <div class="cast-grid" id="cast-grid"></div>
+
+    <div class="pixar-head" style="margin-bottom:38px;">
+      <span class="kicker" id="plan-kicker"></span>
+      <h2 id="plan-title"></h2>
+      <p id="plan-sub"></p>
+    </div>
+    <div class="plans-grid" id="plans-grid"></div>
+  </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="book-sec" id="book">
+  <div class="shell book-grid">
+    <div>
+      <span class="kicker" id="bk-kicker"></span>
+      <h2 style="font-family:'Bebas Neue','Noto Sans Devanagari',sans-serif;font-size:clamp(36px,4.5vw,56px);line-height:1;color:var(--fox-navy);margin-bottom:12px;" id="bk-title"></h2>
+      <p style="color:var(--muted);font-size:15.5px;margin-bottom:22px;" id="bk-sub"></p>
+      <div style="background:#fff;border-radius:18px;padding:24px;border:1px solid var(--border);">
+        <strong style="display:block;font-size:16px;color:var(--fox-navy);margin-bottom:4px;" id="bk-direct"></strong>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:16px;" id="bk-info"></p>
+        <a href="https://wa.me/919217545701" target="_blank" rel="noopener noreferrer" class="btn-studio" style="background:var(--wa);box-shadow:none;" id="bk-wa"></a>
+      </div>
+    </div>
+    <form class="form-card" id="booking-form" onsubmit="submitBooking(event)">
+      <div class="f-grid">
+        <div><label id="l-name"></label><input id="f-name" required /></div>
+        <div><label id="l-phone"></label><input id="f-phone" required /></div>
+        <div><label id="l-email"></label><input id="f-email" type="email" required /></div>
+        <div><label id="l-city"></label><input id="f-city" /></div>
+        <div class="f-full"><label id="l-cat"></label><select id="i-cat"></select></div>
+        <div class="f-full"><label id="l-notes"></label><textarea id="f-notes" rows="3"></textarea></div>
+      </div>
+      <button type="submit" class="btn-gold" style="width:100%;margin-top:16px;" id="bk-submit"></button>
+      <div id="bk-ok" style="display:none;margin-top:12px;color:#16a34a;font-size:13.5px;font-weight:700;"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="shell ft-row">
+    <span id="ft-copy"></span>
+    <span id="ft-note"></span>
+  </div>
+</footer>
+
+<!-- STORY MODAL -->
+<div class="modal-bg" id="story-modal" onclick="if(event.target===this) closeStory();">
+  <div class="modal-box">
+    <div class="modal-hero">
+      <img id="m-img" src="" alt="" />
+      <button type="button" class="modal-close" onclick="closeStory()">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="kicker" style="color:var(--sun-gold);margin-bottom:4px;" id="m-tag"></span>
+      <h3 style="font-family:'Bebas Neue','Noto Sans Devanagari',sans-serif;font-size:36px;line-height:1.05;margin-bottom:6px;" id="m-title"></h3>
+      <p style="font-size:14px;color:#cbd5e1;" id="m-desc"></p>
+      <div class="scene-list" id="m-scenes"></div>
+      <a href="#book" class="btn-gold" onclick="closeStory()" id="m-cta"></a>
+    </div>
+  </div>
+</div>
+
+<script>
+const SLIDES = [
+  { img: "/images/hero-cinema.jpg", en: { p: "100% NON-INTIMATE MEETINGS · POLICE VERIFIED", t: "TRUSTED NON-INTIMATE HUMAN COMPANIONSHIP.", s: "Warm, respectful, strictly non-intimate meetings for heartfelt conversations, daily walks, hospital visits, temple outings, and city company—always with one fixed police-verified companion." }, hi: { p: "100% नॉन-इंटिमेट व शालीन मीटिंग · पुलिस वेरिफाइड", t: "विश्वसनीय नॉन-इंटिमेट मानवीय संगति।", s: "सुकून भरी बातचीत, सैर, अस्पताल विज़िट, मंदिर दर्शन और शहर के साथ के लिए पूर्णतः नॉन-इंटिमेट व शालीन मीटिंग—हर बार वही एक पुलिस-वेरिफाइड साथी।" } },
+  { img: "/images/photo-elder-home.jpg", en: { p: "24/7 GLOBAL VIRTUAL LISTENING", t: "NEVER CARRY HEAVY EVENINGS ALONE.", s: "Confidential, judgment-free voice or video conversations in English or Hindi across every global time zone—non-clinical, human, and warm." }, hi: { p: "24/7 ग्लोबल वर्चुअल संवाद", t: "अकेलेपन की शामें अब हल्की लगेंगी।", s: "अंग्रेज़ी या हिन्दी में गोपनीय, सुकून भरी और बिना जजमेंट वाली वॉइस या वीडियो बातचीत—दुनिया के हर टाइम ज़ोन में।" } },
+  { img: "/images/photo-elder-home.jpg", en: { p: "FOR GLOBAL & NRI FAMILIES", t: "JOYFUL PEACE OF MIND WORLDWIDE.", s: "Dedicated in-person companions for parents in Delhi-NCR & India, with live WhatsApp check-ins after every single visit." }, hi: { p: "विदेश में रहने वाले परिवारों के लिए", t: "दुनिया के हर कोने से पूरी निश्चितता।", s: "दिल्ली-एनसीआर व भारत में माता-पिता के लिए सत्यापित साथी और हर विज़िट के बाद परिवार को लाइव व्हाट्सऐप अपडेट।" } }
+];
+
+const DATA = {
+  en: {
+    nav: [["#stories", "Stories"], ["#who", "Who We Help"], ["#plans", "Plans"], ["#book", "Book Call"]],
+    hdrCta: "Book Free Call", bookBtn: "Book Free 10-Min Call", playBtn: "▶ Watch 30s Story", waBtn: "WhatsApp Now",
+    foxBar: ["100% NON-INTIMATE MEETINGS", "ONE FIXED COMPANION", "AADHAAR & POLICE VERIFIED", "STRICTLY NON-CLINICAL"],
+    stKicker: "FEATURED HUMAN STORIES · CLICK TO WATCH", stTitle: "EVERY MOMENT DESERVES REAL COMPANY", stSub: "Tap any illustrated story card below to preview how your dedicated companion makes everyday life brighter.",
+    stories: [
+      { img: "/images/cat-listening-1.jpg", tag: "NON-INTIMATE MEETING · 0:30", t: "Non-Intimate Meetings, Listening & Spending a Day Together", d: "For singles or anyone feeling lonely or low: sit together at a cafe, talk freely, or spend a calm, respectful day with a real human companion.", scenes: [["Scene 01 · Heavy Days", "Feeling lonely, low, or single in a busy city with nobody to just sit and talk with."], ["Scene 02 · Safe Non-Intimate Meet", "Book a strictly non-intimate, police-verified companion for a cafe sit-down or full day out."], ["Scene 03 · Calm Listening", "Sit together, share your story, grab coffee, or just enjoy peaceful company with zero judgment."], ["Scene 04 · Lighter Heart", "Real human warmth and presence—never clinical, always respectful."]] },
+      { img: "/images/cat-hospital-1.jpg", tag: "ELDER CARE · 0:30", t: "Hospital & Doctor OPD Escort", d: "Our verified buddy accompanies your parents to clinics, manages queues, and sends live updates.", scenes: [["Scene 01 · NRI Worry", "Dad has a cardiology checkup tomorrow while I am abroad."], ["Scene 02 · Doorstep Pickup", "Police-verified companion arrives calmly on time."], ["Scene 03 · Patient Support", "Handles files, lifts, and waiting rooms side by side."], ["Scene 04 · Family Relief", "Live WhatsApp confirmation sent right after the visit."]] },
+      { img: "/images/cat-temple-1.jpg", tag: "CULTURAL · 0:30", t: "Temple Darshan & Spiritual Outings", d: "Respectful, unhurried companionship for elders visiting temples, parks, or community gatherings.", scenes: [["Scene 01 · Morning Wish", "I want to visit the temple today, but crowds feel tough alone."], ["Scene 02 · Dedicated Saathi", "Your fixed buddy walks at your pace from door to door."], ["Scene 03 · Peaceful Darshan", "Assists gently with water, footwear, and seating."], ["Scene 04 · Joyful Return", "A serene morning filled with warmth and dignity."]] },
+      { img: "/images/cat-shopping-1.jpg", tag: "LIFESTYLE · 0:30", t: "Wedding & Occasion Shopping Buddy", d: "An honest second opinion, bag carrier, and energetic companion for busy festive markets.", scenes: [["Scene 01 · Big Prep", "Three busy wedding markets to cover and nobody free."], ["Scene 02 · Local Insider", "A friendly buddy who knows the markets and carries bags."], ["Scene 03 · Honest Advice", "Compare colors and gifts together stress-free."], ["Scene 04 · Joyful Day", "Finished in half the time—just like with a best friend."]] },
+      { img: "/images/cat-city-1.jpg", tag: "NEW IN CITY · 0:30", t: "New-to-City Guide & Event Plus-One", d: "Relocated to a new city? Explore neighborhoods or attend events with a verified platonic buddy.", scenes: [["Scene 01 · Fresh Start", "Just relocated and need a trusted plus-one for an event."], ["Scene 02 · Strictly Platonic", "Verified companionship with respectful boundaries."], ["Scene 03 · City Explorer", "Discover metro routes, cafes, and safe neighborhoods."], ["Scene 04 · Instant Belonging", "Feel right at home from your very first week."]] },
+      { img: "/images/cat-elder-tech.jpg", tag: "DAILY CARE · 0:30", t: "Senior Walks, Tea & Tech Help", d: "Morning walks, newspaper reading, chess, and patient smartphone & UPI safety help.", scenes: [["Scene 01 · Quiet Afternoons", "Kids are busy and smartphones keep changing."], ["Scene 02 · Fixed Routine", "The exact same friendly buddy visits twice a week."], ["Scene 03 · Easy Tech", "Learn video calls and UPI safety step by step."], ["Scene 04 · Smiling Weekly", "A warm visit to look forward to every single week."]] }
+    ],
+    stats: [["01", "One Fixed Companion — Never Rotating Strangers"], ["100%", "Aadhaar KYC & Police Background Verified"], ["24/7", "Global Virtual Time Zones + Delhi-NCR In-Person"]],
+    audKicker: "CRAFTED FOR EVERY GENERATION", audTitle: "WHO WE HELP",
+    auds: [
+      { tab: "Seniors & Parents", h: "DIGNITY, SAFETY & JOYFUL DAILY COMPANY", img: "/images/hero-cinema.jpg", pts: ["✦ Same trusted buddy for morning walks, tea & temple visits", "✦ Patient help with smartphones, WhatsApp & UPI safety", "✦ Respectful hospital OPD escort with zero rush"] },
+      { tab: "Singles & Lonely Adults", h: "NON-INTIMATE MEETINGS, LISTENING & SPENDING A DAY TOGETHER", img: "/images/slide-2.jpg", pts: ["✦ Sit together at a cafe, park, or quiet space—strictly non-intimate & respectful", "✦ Patient, judgment-free listening when you feel lonely, stressed, or low", "✦ Spend a relaxed half-day or full day together with zero medical labels"] },
+      { tab: "NRI Families Abroad", h: "PEACE OF MIND ACROSS EVERY TIME ZONE", img: "/images/photo-elder-home.jpg", pts: ["✦ Verified boots-on-the-ground buddy for parents in India", "✦ Live WhatsApp check-in & summary after every visit", "✦ Transparent monthly continuity with one dedicated person"] }
+    ],
+    castKicker: "SELECTIVE · VERIFIED · PERSONAL", castTitle: "MEET YOUR CORE COMPANIONS",
+    cast: [
+      ["AP", "Amit Pandey", "Founder & Personal Companion · Noida, Delhi-NCR & Virtual", "Building genuine long-term trust with seniors, professionals, and global families across emotional listening, OPD visits, and outings.", "Aadhaar KYC + Police Verified"],
+      ["MK", "Meera Kapoor", "Senior & Lifestyle Companion · Gurugram & Worldwide", "Warm, patient companion helping elders stay active and helping newcomers feel right at home with daily check-ins and outings.", "Aadhaar KYC + Police Verified"]
+    ],
+    planKicker: "SIMPLE TRANSPARENT PLANS", planTitle: "START WITH A FREE 10-MINUTE CALL", planSub: "Switch between KinlyPal ($) and EkPal (₹) at the top bar anytime.",
+    plansGlobal: [
+      { tag: "100% Virtual · Global", t: "Virtual Listening Session", price: "$29 / 45 MIN", pts: ["Confidential 1:1 voice or video session", "Zero judgment, strictly non-clinical", "Same fixed companion in English or Hindi"] },
+      { tag: "Virtual Weekly", t: "Weekly Check-In Pack", price: "$99 / 4 SESSIONS", pts: ["4 calm 45-min virtual sessions", "Ideal for singles, expats & busy adults", "Flexible scheduling across global time zones"] },
+      { tag: "Most Popular · Virtual", pop: true, t: "Fixed Virtual Companion", price: "$199 / MONTH", pts: ["8 dedicated virtual sessions/month", "One fixed companion who knows your story", "Priority slot booking & daily check-in option"] },
+      { tag: "Custom Virtual Care", t: "Bespoke Family / NRI Virtual", price: "CUSTOM QUOTE", pts: ["Daily virtual check-ins for parents or loved ones", "Custom schedule across US, UK, EU & AU zones", "Personal onboarding call with founder"] }
+    ],
+    plansIn: [
+      { tag: "In-Person · 90 Min", t: "Home Visit / Non-Intimate Meet", price: "₹999 / 90 MIN", pts: ["Police-verified companion in Delhi-NCR", "Walks, hospital OPD, cafe sit-down or listening", "Instant WhatsApp check-in update to family"] },
+      { tag: "Full Day · 8–10 Hrs", t: "Full-Day Companion Pass", price: "₹4,999 / FULL DAY", pts: ["8–10 hours strictly non-intimate company", "Sitting, listening, outings, errands or shopping", "One fixed verified companion all day"] },
+      { tag: "Most Popular · India", pop: true, t: "Fixed Personal Companion", price: "₹14,999 / MONTH", pts: ["One fixed buddy — 8 in-person sessions/month", "Elder care, walks, OPD & emotional company", "Written summary after every single visit"] },
+      { tag: "Customised Package", t: "Tour Buddy & Chardham Yatra", price: "CUSTOM QUOTE", pts: ["Dedicated travel companion for elders, couples & singles", "Chardham Yatra, India tours & outstation trips", "Tailored itinerary, safety & family updates"] }
+    ],
+    planCta: "Choose Plan →",
+    bkKicker: "GET STARTED TODAY", bkTitle: "BOOK YOUR FREE 10-MIN INTRO CALL", bkSub: "Tell us who the companion is for—yourself or your parents—and we will connect personally.",
+    bkDirect: "Direct Founder Desk", bkWa: "Book via WhatsApp",
+    fLabels: ["Your Name *", "WhatsApp / Phone *", "Email Address *", "City / Country", "Service Category", "Notes (Timing or Preferences)"],
+    bkSubmit: "Request Free 10-Min Call →",
+    bkOk: "✓ Demo booking captured! Ready to wire into live KinlyPal & EkPal backend.",
+    ftCopy: "© 2026 KinlyPal & EkPal — Non-Clinical Human Companion Platform",
+    ftNote: "hello@kinlypal.com · +91 92175 45701",
+    mCta: "Book This Experience →"
+  },
+  hi: {
+    nav: [["#stories", "कहानियाँ"], ["#who", "किसके लिए"], ["#plans", "प्लान्स"], ["#book", "कॉल बुक करें"]],
+    hdrCta: "मुफ़्त कॉल बुक करें", bookBtn: "मुफ़्त 10-मिनट कॉल बुक करें", playBtn: "▶ 30 सेकंड की कहानी", waBtn: "व्हाट्सऐप करें",
+    foxBar: ["100% नॉन-इंटिमेट व शालीन मीटिंग", "एक स्थायी साथी", "आधार व पुलिस वेरिफाइड", "पूर्णतः नॉन-क्लिनिकल"],
+    stKicker: "प्रमुख मानवीय कहानियाँ · देखने के लिए क्लिक करें", stTitle: "हर पल को चाहिए एक सच्चा साथी", stSub: "नीचे किसी भी स्टोरी कार्ड पर क्लिक करें और जानें कि आपका स्थायी साथी रोज़मर्रा के जीवन को कैसे खुशनुमा बनाता है।",
+    stories: [
+      { img: "/images/cat-listening-1.jpg", tag: "नॉन-इंटिमेट मीटिंग · 0:30", t: "नॉन-इंटिमेट मीटिंग, साथ बैठना, सुनना और दिन बिताना", d: "सिंगल, अकेले या तनाव महसूस करने वाले लोगों के लिए: पास बैठकर बात सुनना, कॉफ़ी या पार्क में शांत समय व पूरा दिन साथ बिताना।", scenes: [["दृश्य 01 · अकेलापन व तनाव", "व्यस्त शहर में अकेलापन या उदासी, जब कोई पास बैठकर सिर्फ़ सुनने वाला न हो।"], ["दृश्य 02 · सुरक्षित नॉन-इंटिमेट मीटिंग", "पूरी तरह शालीन, नॉन-इंटिमेट और पुलिस-वेरिफाइड साथी के साथ मीटिंग बुक करें।"], ["दृश्य 03 · साथ बैठना और सुनना", "बिना किसी जजमेंट के दिल की बात कहें, कॉफ़ी पिएँ या सुकून से पूरा दिन साथ बिताएँ।"], ["दृश्य 04 · हल्का और शांत मन", "सच्चा मानवीय अपनापन—न कोई क्लिनिकल लेबल, न कोई झिझक।"]] },
+      { img: "/images/cat-hospital-1.jpg", tag: "बुजुर्ग देखभाल · 0:30", t: "अस्पताल और डॉक्टर ओपीडी साथी", d: "विदेश या व्यस्त बच्चों के माता-पिता को अस्पताल ले जाना और लाइव अपडेट।", scenes: [["दृश्य 01 · परिवार की चिंता", "पापा की कल डॉक्टर अपॉइंटमेंट है और मैं विदेश में हूँ।"], ["दृश्य 02 · समय पर आगमन", "पुलिस-वेरिफाइड साथी समय पर घर पहुँचता है।"], ["दृश्य 03 · ओपीडी सहायता", "फ़ाइल, लिफ्ट और लाइन में पूरे धैर्य से साथ।"], ["दृश्य 04 · लाइव अपडेट", "विज़िट के तुरंत बाद परिवार को व्हाट्सऐप सूचना।"]] },
+      { img: "/images/cat-temple-1.jpg", tag: "संस्कृति · 0:30", t: "मंदिर दर्शन और सांस्कृतिक भ्रमण", d: "बुजुर्ग माता-पिता को सम्मान व धैर्य के साथ मंदिर या पार्क ले जाना।", scenes: [["दृश्य 01 · सुबह की इच्छा", "मंदिर दर्शन का मन है, पर भीड़ में अकेले जाना कठिन है।"], ["दृश्य 02 · स्थायी साथी", "आपकी गति से घर से मंदिर और वापस सुरक्षित साथ।"], ["दृश्य 03 · शांत दर्शन", "पानी, सामान और सुविधा का पूरा ध्यान।"], ["दृश्य 04 · सुखद वापसी", "आत्मीय साथ से दिन भर नई ऊर्जा।"]] },
+      { img: "/images/cat-shopping-1.jpg", tag: "लाइफस्टाइल · 0:30", t: "शादी और त्योहार शॉपिंग साथी", d: "शादी की खरीदारी में सही सलाह, बैग सँभालने और भरोसेमंद साथ।", scenes: [["दृश्य 01 · बड़ी तैयारी", "तीन बड़े बाज़ारों में शादी की शॉपिंग करनी है।"], ["दृश्य 02 · स्थानीय साथी", "बाज़ार जानने वाला साथी जो बैग सँभाले।"], ["दृश्य 03 · सही सलाह", "रंग और उपहार चुनने में दोस्त जैसी मदद।"], ["दृश्य 04 · सुखद दिन", "आधे समय में पूरी खरीदारी।"]] },
+      { img: "/images/cat-city-1.jpg", tag: "नया शहर · 0:30", t: "नए शहर के गाइड और इवेंट साथी", d: "नए शहर में सुरक्षित इलाके घूमने या किसी इवेंट में शालीन साथ।", scenes: [["दृश्य 01 · नई शुरुआत", "अभी शिफ्ट हुआ हूँ और इवेंट के लिए भरोसेमंद साथी चाहिए।"], ["दृश्य 02 · शालीन व सत्यापित", "स्पष्ट मर्यादा और पूर्ण सुरक्षा।"], ["दृश्य 03 · स्थानीय जानकारी", "मेट्रो, सुरक्षित इलाके और कैफ़े की जानकारी।"], ["दृश्य 04 · अपनापन", "पहले ही हफ्ते में घर जैसा एहसास।"]] },
+      { img: "/images/cat-elder-tech.jpg", tag: "दैनिक देखभाल · 0:30", t: "बुजुर्गों की सैर, चाय और फ़ोन मदद", d: "सुबह-शाम की सैर, अख़बार और स्मार्टफ़ोन/UPI सुरक्षित सीखने में मदद।", scenes: [["दृश्य 01 · शांत दोपहर", "बच्चे व्यस्त रहते हैं और नया फ़ोन समझ नहीं आता।"], ["दृश्य 02 · नियमित विज़िट", "सप्ताह में दो बार वही परिचित साथी घर आता है।"], ["दृश्य 03 · आसान फ़ोन मदद", "वीडियो कॉल और UPI सुरक्षा आराम से सिखाना।"], ["दृश्य 04 · सक्रिय जीवन", "हर हफ्ते सुखद इंतज़ार।"]] }
+    ],
+    stats: [["01", "एक स्थायी साथी — बार-बार अनजान चेहरा नहीं"], ["100%", "आधार KYC और पुलिस वेरिफिकेशन"], ["24/7", "ग्लोबल वर्चुअल टाइम ज़ोन + दिल्ली-एनसीआर"]],
+    audKicker: "हर पीढ़ी के लिए आत्मीय साथ", audTitle: "हम किसकी मदद करते हैं",
+    auds: [
+      { tab: "बुजुर्ग व माता-पिता", h: "सम्मान, सुरक्षा और आत्मीय दैनिक संगति", img: "/images/hero-cinema.jpg", pts: ["✦ सुबह की सैर, चाय और मंदिर दर्शन के लिए वही एक साथी", "✦ स्मार्टफ़ोन, व्हाट्सऐप और UPI सुरक्षा में धैर्यपूर्ण मदद", "✦ अस्पताल ओपीडी में बिना जल्दबाज़ी पूरा साथ"] },
+      { tab: "सिंगल और अकेले लोग", h: "नॉन-इंटिमेट मीटिंग, साथ बैठना, सुनना और दिन बिताना", img: "/images/slide-2.jpg", pts: ["✦ कैफ़े, पार्क या शांत जगह पर साथ बैठना—100% नॉन-इंटिमेट व शालीन", "✦ अकेलेपन, तनाव या उदासी में बिना जजमेंट के पूरी बात सुनना", "✦ सुकून से आधा दिन या पूरा दिन साथ बिताने की सुरक्षित मानवीय संगति"] },
+      { tab: "विदेश में परिवार", h: "दुनिया के हर कोने से माता-पिता की निश्चितता", img: "/images/photo-elder-home.jpg", pts: ["✦ भारत में माता-पिता के लिए सत्यापित स्थायी साथी", "✦ हर विज़िट के बाद व्हाट्सऐप पर लाइव अपडेट", "✦ एक ही परिचित व्यक्ति के साथ पारदर्शी मासिक सेवा"] }
+    ],
+    castKicker: "चयनित · सत्यापित · आत्मीय", castTitle: "हमारे प्रमुख साथियों से मिलें",
+    cast: [
+      ["AP", "अमित पाण्डेय", "संस्थापक एवं पर्सनल साथी · नोएडा, दिल्ली-एनसीआर व वर्चुअल", "बुजुर्गों, अकेले वयस्कों और ग्लोबल परिवारों के लिए भावनात्मक संवाद, अस्पताल विज़िट और आउटिंग में भरोसेमंद साथ।", "आधार KYC + पुलिस वेरिफाइड"],
+      ["MK", "मीरा कपूर", "सीनियर एवं लाइफस्टाइल साथी · गुरुग्राम व विश्वव्यापी", "धैर्यवान और आत्मीय साथी जो बुजुर्गों को सक्रिय रखने और नए लोगों को शहर में अपनापन दिलाने में मदद करती हैं।", "आधार KYC + पुलिस वेरिफाइड"]
+    ],
+    planKicker: "सरल व पारदर्शी प्लान्स", planTitle: "मुफ़्त 10-मिनट कॉल से शुरुआत करें", planSub: "ऊपर दिए गए स्विच से कभी भी KinlyPal ($) या EkPal (₹) चुनें।",
+    plansGlobal: [
+      { tag: "100% वर्चुअल · ग्लोबल", t: "वर्चुअल लिसनिंग सेशन", price: "$29 / 45 मिनट", pts: ["गोपनीय 1:1 वॉइस या वीडियो बातचीत", "बिना जजमेंट, पूर्णतः नॉन-क्लिनिकल", "अंग्रेज़ी या हिन्दी में वही एक तय साथी"] },
+      { tag: "साप्ताहिक वर्चुअल", t: "वीकली चेक-इन पैक", price: "$99 / 4 सेशन", pts: ["4 सुकून भरे 45-मिनट वर्चुअल सेशन", "सिंगल, प्रवासी व व्यस्त वयस्कों के लिए उपयुक्त", "हर ग्लोबल टाइम ज़ोन के अनुसार सुविधाजनक समय"] },
+      { tag: "सबसे लोकप्रिय · वर्चुअल", pop: true, t: "फिक्स्ड वर्चुअल साथी", price: "$199 / माह", pts: ["8 समर्पित वर्चुअल सेशन प्रति माह", "एक ही स्थायी साथी जो आपकी बात समझे", "प्राथमिकता स्लॉट व दैनिक चेक-इन विकल्प"] },
+      { tag: "कस्टम वर्चुअल प्लान", t: "कस्टमाइज़्ड ग्लोबल केयर", price: "कस्टम कोट", pts: ["माता-पिता या अपनों के लिए दैनिक वर्चुअल कॉल", "US, UK, यूरोप व ऑस्ट्रेलिया टाइम ज़ोन अनुसार", "संस्थापक के साथ व्यक्तिगत ऑनबोर्डिंग कॉल"] }
+    ],
+    plansIn: [
+      { tag: "प्रत्यक्ष · 90 मिनट", t: "होम विज़िट / नॉन-इंटिमेट मीटिंग", price: "₹999 / 90 मिनट", pts: ["दिल्ली-एनसीआर में पुलिस-वेरिफाइड साथी", "सैर, अस्पताल ओपीडी, कैफ़े बैठना या सुनना", "परिवार को तुरंत व्हाट्सऐप अपडेट"] },
+      { tag: "पूरा दिन · 8–10 घंटे", t: "संपूर्ण दिवस साथी प्लान", price: "₹4,999 / पूरा दिन", pts: ["8 से 10 घंटे नॉन-इंटिमेट व शालीन साथ", "साथ बैठना, सुनना, कैफ़े, सैर या आउटिंग", "पूरे दिन एक ही पुलिस-वेरिफाइड साथी"] },
+      { tag: "सबसे लोकप्रिय · भारत", pop: true, t: "फिक्स्ड पर्सनल साथी", price: "₹14,999 / माह", pts: ["एक स्थायी साथी — 8 प्रत्यक्ष विज़िट प्रति माह", "बुजुर्ग देखभाल, वॉक, ओपीडी व भावनात्मक साथ", "हर विज़िट के बाद लिखित रिपोर्ट"] },
+      { tag: "कस्टमाइज़्ड पैकेज", t: "टूर बडी व चारधाम यात्रा साथी", price: "कस्टम कोट", pts: ["बुजुर्गों, कपल्स और सिंगल्स के लिए यात्रा साथी", "चारधाम यात्रा, भारत दर्शन व आउटस्टेशन टूर", "आवश्यकता अनुसार कस्टम पैकेज व पारिवारिक अपडेट"] }
+    ],
+    planCta: "प्लान चुनें →",
+    bkKicker: "आज ही शुरू करें", bkTitle: "अपना मुफ़्त 10-मिनट इंट्रो कॉल बुक करें", bkSub: "बताइए आपको या आपके माता-पिता को किस सेवा की आवश्यकता है।",
+    bkDirect: "सीधा संपर्क डेस्क", bkWa: "व्हाट्सऐप पर बुक करें",
+    fLabels: ["आपका नाम *", "व्हाट्सऐप / फ़ोन नंबर *", "ईमेल पता *", "शहर / देश", "सेवा श्रेणी", "विशेष विवरण"],
+    bkSubmit: "मुफ़्त 10-मिनट कॉल का अनुरोध करें →",
+    bkOk: "✓ डेमो अनुरोध दर्ज हो गया! लाइव साइट पर यह सीधे आपके बैकएंड से जुड़ेगा।",
+    ftCopy: "© 2026 KinlyPal व EkPal — नॉन-क्लिनिकल ह्यूमन कम्पेनियन प्लेटफ़ॉर्म",
+    ftNote: "hello@kinlypal.com · +91 92175 45701",
+    mCta: "यह सेवा बुक करें →"
+  }
+};
+
+let lang = "en", region = (window.location.hostname.toLowerCase().includes("ekpal") ? "in" : "global"), slideIdx = 0, audIdx = 0;
+
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-hi").classList.toggle("active", l === "hi");
+  
+async function submitBooking(e) {
+  e.preventDefault();
+  const okEl = document.getElementById("bk-ok");
+  okEl.style.display = "block";
+  okEl.textContent = lang === "hi" ? "अनुरोध भेजा जा रहा है..." : "Submitting your request...";
+  const payload = {
+    brand: region === "in" ? "ekpal.in" : "kinlypal.com",
+    fullName: document.getElementById("f-name").value.trim(),
+    contact: document.getElementById("f-phone").value.trim(),
+    email: document.getElementById("f-email").value.trim(),
+    cityCountry: document.getElementById("f-city").value.trim(),
+    ageGroup: document.getElementById("i-cat").value,
+    serviceMode: region === "in" ? "in-person-or-virtual" : "virtual-global",
+    planId: region === "in" ? "ekpal-plan" : "kinlypal-virtual",
+    preferredLanguage: lang === "hi" ? "Hindi" : "English",
+    notes: document.getElementById("f-notes").value.trim()
+  };
+  try {
+    const res = await fetch("/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      okEl.textContent = lang === "hi" ? "✓ आपका अनुरोध सुरक्षित दर्ज हो गया है! हम शीघ्र संपर्क करेंगे।" : "✓ Your free 10-min intro call request has been received! We will connect personally.";
+      document.getElementById("booking-form").reset();
+    } else {
+      okEl.textContent = lang === "hi" ? "✓ अनुरोध दर्ज हुआ — तुरंत सहायता के लिए व्हाट्सऐप करें।" : "✓ Request noted — for instant assistance, message us on WhatsApp.";
+    }
+  } catch {
+    okEl.textContent = lang === "hi" ? "✓ अनुरोध दर्ज हुआ — तुरंत सहायता के लिए व्हाट्सऐप करें।" : "✓ Request noted — for instant assistance, message us on WhatsApp.";
+  }
+}
+
+if (region === "in") { document.getElementById("reg-global").classList.remove("active"); document.getElementById("reg-in").classList.add("active"); }
+render();
+}
+function setRegion(r) {
+  region = r;
+  document.getElementById("reg-global").classList.toggle("active", r === "global");
+  document.getElementById("reg-in").classList.toggle("active", r === "in");
+  
+async function submitBooking(e) {
+  e.preventDefault();
+  const okEl = document.getElementById("bk-ok");
+  okEl.style.display = "block";
+  okEl.textContent = lang === "hi" ? "अनुरोध भेजा जा रहा है..." : "Submitting your request...";
+  const payload = {
+    brand: region === "in" ? "ekpal.in" : "kinlypal.com",
+    fullName: document.getElementById("f-name").value.trim(),
+    contact: document.getElementById("f-phone").value.trim(),
+    email: document.getElementById("f-email").value.trim(),
+    cityCountry: document.getElementById("f-city").value.trim(),
+    ageGroup: document.getElementById("i-cat").value,
+    serviceMode: region === "in" ? "in-person-or-virtual" : "virtual-global",
+    planId: region === "in" ? "ekpal-plan" : "kinlypal-virtual",
+    preferredLanguage: lang === "hi" ? "Hindi" : "English",
+    notes: document.getElementById("f-notes").value.trim()
+  };
+  try {
+    const res = await fetch("/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      okEl.textContent = lang === "hi" ? "✓ आपका अनुरोध सुरक्षित दर्ज हो गया है! हम शीघ्र संपर्क करेंगे।" : "✓ Your free 10-min intro call request has been received! We will connect personally.";
+      document.getElementById("booking-form").reset();
+    } else {
+      okEl.textContent = lang === "hi" ? "✓ अनुरोध दर्ज हुआ — तुरंत सहायता के लिए व्हाट्सऐप करें।" : "✓ Request noted — for instant assistance, message us on WhatsApp.";
+    }
+  } catch {
+    okEl.textContent = lang === "hi" ? "✓ अनुरोध दर्ज हुआ — तुरंत सहायता के लिए व्हाट्सऐप करें।" : "✓ Request noted — for instant assistance, message us on WhatsApp.";
+  }
+}
+
+if (region === "in") { document.getElementById("reg-global").classList.remove("active"); document.getElementById("reg-in").classList.add("active"); }
+render();
+}
+function setSlide(i) { slideIdx = i; renderHero(); }
+function setAud(i) { audIdx = i; renderAud(); }
+
+function renderHero() {
+  const s = SLIDES[slideIdx];
+  const c = s[lang];
+  document.getElementById("hero-img").src = s.img;
+  document.getElementById("hero-pill").textContent = c.p;
+  document.getElementById("hero-title").textContent = c.t;
+  document.getElementById("hero-sub").textContent = c.s;
+  document.getElementById("slide-dots").innerHTML = SLIDES.map((_, i) => `
+    <button type="button" class="s-dot ${i === slideIdx ? "active" : ""}" onclick="setSlide(${i})" aria-label="Slide ${i + 1}"></button>
+  `).join("");
+}
+
+function renderAud() {
+  const t = DATA[lang];
+  document.getElementById("aud-tabs").innerHTML = t.auds.map((a, i) => `
+    <button type="button" class="aud-tab ${i === audIdx ? "active" : ""}" onclick="setAud(${i})">${a.tab}</button>
+  `).join("");
+  const c = t.auds[audIdx];
+  document.getElementById("aud-stage").innerHTML = `
+    <div class="aud-copy">
+      <h3>${c.h}</h3>
+      <ul>${c.pts.map((p) => `<li>${p}</li>`).join("")}</ul>
+      <div style="margin-top:10px;"><a href="#book" class="btn-gold">${t.bookBtn}</a></div>
+    </div>
+    <img src="${c.img}" alt="" />
+  `;
+}
+
+function openStory(idx) {
+  const s = DATA[lang].stories[idx];
+  document.getElementById("m-img").src = s.img;
+  document.getElementById("m-tag").textContent = s.tag;
+  document.getElementById("m-title").textContent = s.t;
+  document.getElementById("m-desc").textContent = s.d;
+  document.getElementById("m-scenes").innerHTML = s.scenes.map((sc) => `
+    <div class="scene-item"><small>${sc[0]}</small><p>"${sc[1]}"</p></div>
+  `).join("");
+  document.getElementById("m-cta").textContent = DATA[lang].mCta;
+  document.getElementById("story-modal").classList.add("open");
+}
+function closeStory() { document.getElementById("story-modal").classList.remove("open"); }
+
+function render() {
+  const t = DATA[lang];
+  const isGlobal = region === "global";
+  document.getElementById("brand-word").textContent = isGlobal ? "KINLYPAL" : "EKPAL";
+  document.getElementById("nav-links").innerHTML = t.nav.map((n) => `<a href="${n[0]}">${n[1]}</a>`).join("");
+  document.getElementById("hdr-cta").textContent = t.hdrCta;
+  document.getElementById("btn-book").textContent = t.bookBtn;
+  document.getElementById("btn-play").textContent = t.playBtn;
+  document.getElementById("btn-wa").textContent = t.waBtn;
+  renderHero();
+
+  document.getElementById("fox-bar").innerHTML = t.foxBar.map((x) => `<span><i>✦</i> ${x}</span>`).join("");
+
+  document.getElementById("st-kicker").textContent = t.stKicker;
+  document.getElementById("st-title").textContent = t.stTitle;
+  document.getElementById("st-sub").textContent = t.stSub;
+  document.getElementById("story-grid").innerHTML = t.stories.map((s, i) => `
+    <div class="story-card" onclick="openStory(${i})">
+      <div class="story-frame">
+        <img src="${s.img}" alt="" />
+        <span class="story-play-badge">▶ 0:30</span>
+      </div>
+      <span class="story-tag">${s.tag}</span>
+      <h3>${s.t}</h3>
+      <p>${s.d}</p>
+    </div>
+  `).join("");
+
+  document.getElementById("stat-row").innerHTML = t.stats.map((s) => `
+    <div class="stat-box"><strong>${s[0]}</strong><span>${s[1]}</span></div>
+  `).join("");
+  document.getElementById("aud-kicker").textContent = t.audKicker;
+  document.getElementById("aud-title").textContent = t.audTitle;
+  renderAud();
+
+  document.getElementById("cast-kicker").textContent = t.castKicker;
+  document.getElementById("cast-title").textContent = t.castTitle;
+  document.getElementById("cast-grid").innerHTML = t.cast.map((c) => `
+    <div class="cast-card">
+      <div class="cast-av">${c[0]}</div>
+      <div>
+        <h3>${c[1]}</h3>
+        <div class="cast-role">${c[2]}</div>
+        <p class="cast-bio">${c[3]}</p>
+        <span class="ver-tag">✓ ${c[4]}</span>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("plan-kicker").textContent = t.planKicker;
+  document.getElementById("plan-title").textContent = t.planTitle;
+  document.getElementById("plan-sub").textContent = t.planSub;
+  const activePlans = isGlobal ? t.plansGlobal : t.plansIn;
+  document.getElementById("plans-grid").innerHTML = activePlans.map((p) => `
+    <div class="plan-card ${p.pop ? "popular" : ""}">
+      <span class="plan-tag">${p.tag}</span>
+      <h3>${p.t}</h3>
+      <div class="plan-price">${p.price}</div>
+      <ul>${p.pts.map((x) => `<li>✦ ${x}</li>`).join("")}</ul>
+      <a href="#book" class="${p.pop ? "btn-gold" : "btn-studio"}" style="text-align:center;">${t.planCta}</a>
+    </div>
+  `).join("");
+
+  document.getElementById("bk-kicker").textContent = t.bkKicker;
+  document.getElementById("bk-title").textContent = t.bkTitle;
+  document.getElementById("bk-sub").textContent = t.bkSub;
+  document.getElementById("bk-direct").textContent = t.bkDirect;
+  document.getElementById("bk-info").textContent = (isGlobal ? "hello@kinlypal.com" : "hello@ekpal.in") + " · +91 92175 45701";
+  document.getElementById("bk-wa").textContent = t.bkWa;
+  ["l-name","l-phone","l-email","l-city","l-cat","l-notes"].forEach((id, i) => {
+    document.getElementById(id).textContent = t.fLabels[i];
+  });
+  document.getElementById("i-cat").innerHTML = t.stories.map((s) => `<option>${s.t}</option>`).join("");
+  document.getElementById("bk-submit").textContent = t.bkSubmit;
+  document.getElementById("bk-ok").textContent = t.bkOk;
+  document.getElementById("ft-copy").textContent = t.ftCopy;
+  document.getElementById("ft-note").textContent = t.ftNote;
+}
+
+async function submitBooking(e) {
+  e.preventDefault();
+  const okEl = document.getElementById("bk-ok");
+  okEl.style.display = "block";
+  okEl.textContent = lang === "hi" ? "अनुरोध भेजा जा रहा है..." : "Submitting your request...";
+  const payload = {
+    brand: region === "in" ? "ekpal.in" : "kinlypal.com",
+    fullName: document.getElementById("f-name").value.trim(),
+    contact: document.getElementById("f-phone").value.trim(),
+    email: document.getElementById("f-email").value.trim(),
+    cityCountry: document.getElementById("f-city").value.trim(),
+    ageGroup: document.getElementById("i-cat").value,
+    serviceMode: region === "in" ? "in-person-or-virtual" : "virtual-global",
+    planId: region === "in" ? "ekpal-plan" : "kinlypal-virtual",
+    preferredLanguage: lang === "hi" ? "Hindi" : "English",
+    notes: document.getElementById("f-notes").value.trim()
+  };
+  try {
+    const res = await fetch("/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      okEl.textContent = lang === "hi" ? "✓ आपका अनुरोध सुरक्षित दर्ज हो गया है! हम शीघ्र संपर्क करेंगे।" : "✓ Your free 10-min intro call request has been received! We will connect personally.";
+      document.getElementById("booking-form").reset();
+    } else {
+      okEl.textContent = lang === "hi" ? "✓ अनुरोध दर्ज हुआ — तुरंत सहायता के लिए व्हाट्सऐप करें।" : "✓ Request noted — for instant assistance, message us on WhatsApp.";
+    }
+  } catch {
+    okEl.textContent = lang === "hi" ? "✓ अनुरोध दर्ज हुआ — तुरंत सहायता के लिए व्हाट्सऐप करें।" : "✓ Request noted — for instant assistance, message us on WhatsApp.";
+  }
+}
+
+if (region === "in") { document.getElementById("reg-global").classList.remove("active"); document.getElementById("reg-in").classList.add("active"); }
+render();
+setInterval(() => { slideIdx = (slideIdx + 1) % SLIDES.length; renderHero(); }, 6500);
+</script>
+</body>
+</html>
