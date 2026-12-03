@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stories &amp; Community Feedback · KinlyPal &amp; EkPal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --white: #ffffff; --gallery: #f7f8fc; --ink: #111827; --muted: #5a6578;
+    --fox-navy: #06112b; --fox-cobalt: #0047cc; --pixar-sky: #0ea5e9;
+    --sun-gold: #ffb703; --sun-warm: #fb8500; --border: #e5e9f2; --wa: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--gallery); color: var(--ink); font-family: "Montserrat", "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.65; }
+  .shell { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+  header { position: sticky; top: 0; z-index: 80; background: rgba(255,255,255,0.96); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .hdr { max-width: 1320px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .brand { text-decoration: none; display: inline-flex; align-items: center; gap: 12px; color: var(--fox-navy); }
+  .brand-emblem { width: 38px; height: 38px; }
+  .brand-word { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; color: var(--fox-navy); }
+  nav { display: flex; align-items: center; gap: 24px; }
+  nav a { text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  nav a:hover { color: var(--fox-cobalt); }
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sw { display: inline-flex; background: var(--gallery); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+  .sw button { border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .sw button.active { background: var(--fox-navy); color: #fff; }
+  .btn-gold { text-decoration: none; border: 0; cursor: pointer; font-family: inherit; background: linear-gradient(135deg, #ffb703, #fb8500); color: #06112b; padding: 12px 24px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; display: inline-block; }
+  .btn-studio { text-decoration: none; border: 0; cursor: pointer; background: var(--fox-cobalt); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+
+  .banner { background: radial-gradient(circle at 80% 20%, #0d2b76 0%, #06112b 65%); color: #fff; padding: 72px 0 60px; text-align: center; border-bottom: 4px solid var(--sun-gold); }
+  .kicker { display: inline-block; color: var(--sun-gold); font-size: 11.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; }
+  .banner h1 { font-family: "Bebas Neue", "Noto Sans Devanagari", sans-serif; font-size: clamp(42px, 6vw, 76px); line-height: 0.98; margin-bottom: 14px; }
+  .banner p { max-width: 740px; margin: 0 auto 22px; color: #dbeafe; font-size: 15.5px; }
+  .note-pill { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: #fde68a; font-size: 11.5px; font-weight: 600; padding: 6px 16px; border-radius: 999px; }
+
+  .filter-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 36px 0 28px; }
+  .f-btn { border: 1.5px solid var(--border); background: #fff; color: var(--ink); padding: 10px 22px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: var(--fox-navy); color: #fff; border-color: var(--fox-navy); }
+
+  .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 64px; }
+  .st-card { background: #fff; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 12px 30px rgba(6,17,43,0.06); }
+  .st-card img { width: 100%; height: 195px; object-fit: cover; }
+  .st-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .st-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .st-cat { background: #e0f2fe; color: #0369a1; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+  .st-loc { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .st-body h3 { font-size: 18px; font-weight: 800; color: var(--fox-navy); line-height: 1.3; }
+  .st-body p { font-size: 13.5px; color: #374151; flex: 1; }
+  .st-foot { border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--fox-cobalt); }
+
+  .rev-sec { background: #fff; border-top: 1px solid var(--border); padding: 72px 0; }
+  .rev-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
+  .form-card { background: var(--gallery); border: 1px solid var(--border); border-radius: 24px; padding: 30px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .f-full { grid-column: 1 / -1; }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--fox-navy); margin-bottom: 5px; }
+  input, select, textarea { width: 100%; background: #fff; border: 1.5px solid var(--border); color: var(--ink); padding: 11px 14px; border-radius: 10px; font-size: 13.5px; font-family: inherit; }
+  .star-pick { display: flex; gap: 6px; }
+  .star-pick button { border: 1px solid var(--border); background: #fff; font-size: 20px; padding: 4px 10px; border-radius: 8px; cursor: pointer; color: #cbd5e1; }
+  .star-pick button.on { color: #f59e0b; border-color: #f59e0b; background: #fffbeb; }
+
+  .live-wall { display: grid; gap: 14px; }
+  .rev-item { background: var(--gallery); border: 1px solid var(--border); border-left: 4px solid var(--sun-gold); border-radius: 16px; padding: 18px 20px; }
+  .rev-stars { color: #f59e0b; font-size: 15px; letter-spacing: 2px; }
+  footer { background: var(--fox-navy); color: #cbd5e1; padding: 40px 0; border-top: 4px solid var(--sun-gold); font-size: 13px; text-align: center; }
+  @media (max-width: 960px) { .stories-grid, .rev-layout, .f-grid { grid-template-columns: 1fr; } nav { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <a href="/" class="brand">
+      <svg class="brand-emblem" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="29" fill="#0047CC"/><path d="M18 39C21 28 28 22 39 22C34 29 33 36 37 45C29 45 22 43 18 39Z" fill="#FFF"/><circle cx="43" cy="21" r="7" fill="#FFB703"/></svg>
+      <span class="brand-word" id="brand-word">KINLYPAL</span>
+    </a>
+    <nav>
+      <a href="/" id="nav-home">Home</a>
+      <a href="/#stories" id="nav-svc">Services</a>
+      <a href="/#plans" id="nav-plans">Plans</a>
+      <a href="#share-review" id="nav-rev">Write a Review</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="sw">
+        <button type="button" id="lang-en" class="active" onclick="setLang('en')">EN</button>
+        <button type="button" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
+      </div>
+      <div class="sw">
+        <button type="button" id="reg-all" class="active" onclick="setFilter('all')">All (12)</button>
+        <button type="button" id="reg-in" onclick="setFilter('in')">EkPal · Delhi-NCR (6)</button>
+        <button type="button" id="reg-gl" onclick="setFilter('gl')">KinlyPal · Global (6)</button>
+      </div>
+      <a href="/#book" class="btn-studio" id="hdr-cta">Book Call</a>
+    </div>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="shell">
+    <span class="kicker" id="b-kicker"></span>
+    <h1 id="b-title"></h1>
+    <p id="b-sub"></p>
+    <span class="note-pill" id="b-note"></span>
+  </div>
+</section>
+
+<main class="shell">
+  <div class="filter-bar">
+    <button type="button" class="f-btn active" id="fb-all" onclick="setFilter('all')"></button>
+    <button type="button" class="f-btn" id="fb-in" onclick="setFilter('in')"></button>
+    <button type="button" class="f-btn" id="fb-gl" onclick="setFilter('gl')"></button>
+  </div>
+  <div class="stories-grid" id="stories-grid"></div>
+</main>
+
+<section class="rev-sec" id="share-review">
+  <div class="shell rev-layout">
+    <form class="form-card" id="rev-form" onsubmit="submitReview(event)">
+      <span class="kicker" style="color:var(--fox-cobalt);" id="rf-kicker"></span>
+      <h2 style="font-family:'Bebas Neue','Noto Sans Devanagari',sans-serif;font-size:38px;color:var(--fox-navy);margin-bottom:6px;" id="rf-title"></h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;" id="rf-sub"></p>
+      <div class="f-grid">
+        <div class="f-full">
+          <label id="rl-stars"></label>
+          <div class="star-pick" id="star-pick"></div>
+        </div>
+        <div><label id="rl-name"></label><input id="ri-name" required /></div>
+        <div><label id="rl-city"></label><input id="ri-city" required placeholder="e.g. Noida / London" /></div>
+        <div><label id="rl-comp"></label>
+          <select id="ri-comp">
+            <option value="Amit Pandey">Amit Pandey (Founder &amp; Companion)</option>
+            <option value="Meera Kapoor">Meera Kapoor (Senior &amp; Lifestyle Companion)</option>
+            <option value="KinlyPal Virtual Team">KinlyPal Global Virtual Desk</option>
+          </select>
+        </div>
+        <div><label id="rl-svc"></label>
+          <select id="ri-svc">
+            <option>Non-Intimate Meeting &amp; Listening</option>
+            <option>Hospital &amp; OPD Escort</option>
+            <option>Chardham / Religious Tour Buddy</option>
+            <option>Couple / Single Travel Companion</option>
+            <option>Wedding &amp; Festive Shopping</option>
+            <option>Senior Walks &amp; Tech Help</option>
+            <option>24/7 Global Virtual Session</option>
+          </select>
+        </div>
+        <div class="f-full"><label id="rl-msg"></label><textarea id="ri-msg" rows="4" required></textarea></div>
+      </div>
+      <button type="submit" class="btn-gold" style="width:100%;margin-top:16px;" id="rf-btn"></button>
+      <div id="rf-ok" style="display:none;margin-top:10px;color:#16a34a;font-size:13px;font-weight:700;"></div>
+    </form>
+
+    <div>
+      <span class="kicker" style="color:var(--fox-cobalt);" id="lw-kicker"></span>
+      <h2 style="font-family:'Bebas Neue','Noto Sans Devanagari',sans-serif;font-size:38px;color:var(--fox-navy);margin-bottom:14px;" id="lw-title"></h2>
+      <div class="live-wall" id="live-wall"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="shell">© 2026 KinlyPal &amp; EkPal — Strictly Non-Intimate, Non-Clinical Human Companion Platform · hello@kinlypal.com · +91 92175 45701</div>
+</footer>
+
+<script>
+const STORIES = [
+  { reg: "in", img: "/images/real-listening.jpg", catEn: "Non-Intimate Meet · Singles", catHi: "नॉन-इंटिमेट मीटिंग · सिंगल्स", locEn: "Sector 62, Noida", locHi: "सेक्टर 62, नोएडा", comp: "Amit Pandey",
+    hEn: "A Calm Cafe Afternoon When Work Burnout Hit Hard", hHi: "काम के तनाव और अकेलेपन के बीच नोएडा में एक सुकून भरी शाम",
+    pEn: "Scenario Journey (Rohan, IT Lead, Noida): After relocating alone to Noida, weekends felt heavy and isolating. Meeting Amit at a quiet cafe for a strictly non-intimate, judgment-free afternoon conversation and walk gave a genuine human anchor without clinical labels.",
+    pHi: "सेवा अनुभव (रोहन, आईटी प्रोफेशनल, नोएडा): अकेले नए फ्लैट में शिफ्ट होने के बाद वीकेंड बहुत भारी लगते थे। अमित से कैफ़े में एक पूर्णतः शालीन व नॉन-इंटिमेट मीटिंग में मिलना, चाय पर खुलकर बात करना और शाम की सैर ने बिना किसी झिझक के मन हल्का कर दिया।" },
+  { reg: "in", img: "/images/real-hospital.jpg", catEn: "Hospital OPD Escort", catHi: "अस्पताल ओपीडी साथ", locEn: "Sarita Vihar / South Delhi", locHi: "सरिता विहार / साउथ दिल्ली", comp: "Amit Pandey",
+    hEn: "Standing Beside a 71-Year-Old Father Through Full Cardiology OPD", hHi: "71 वर्षीय पिताजी के पूरे कार्डियोलॉजी चेकअप में बेटे जैसा साथ",
+    pEn: "Scenario Journey (Booked by Neha from London for her father in South Delhi): Amit arrived 15 minutes early, organized all diagnostic files, stayed calmly beside Uncle through echo & OPD queues, and sent live WhatsApp updates at every step until dropping him safely home.",
+    pHi: "सेवा अनुभव (लंदन से नेहा द्वारा साउथ दिल्ली में पिताजी के लिए बुक): अमित समय से पहले घर पहुँचे, सारी मेडिकल फ़ाइलें संभालीं, ओपीडी और जाँच की लाइन में पूरे धैर्य से अंकल के साथ रहे और सुरक्षित घर पहुँचाने तक व्हाट्सऐप पर लाइव अपडेट देते रहे।" },
+  { reg: "in", img: "/images/real-temple.jpg", catEn: "Chardham & Pilgrimage Buddy", catHi: "चारधाम व धार्मिक यात्रा साथी", locEn: "Dwarka → Haridwar & Kedarnath", locHi: "द्वारका → हरिद्वार व केदारनाथ", comp: "Amit Pandey",
+    hEn: "Custom Spiritual Tour Companion for a Senior Couple", hHi: "वरिष्ठ दम्पति के लिए हरिद्वार-केदारनाथ धार्मिक यात्रा साथी",
+    pEn: "Scenario Journey (sharma Couple, Dwarka): Wanted to complete their spiritual yatra at a gentle, unhurried pace. Having Amit along as a dedicated tour companion handled hotel coordination, darshan timings, warm water, and luggage so the couple could focus purely on devotion.",
+    pHi: "सेवा अनुभव (शर्मा दम्पति, द्वारका): बुजुर्ग दम्पति अपनी गति से शांत तीर्थ यात्रा करना चाहते थे। कस्टम टूर कंपेनियन के रूप में अमित ने होटल, दर्शन समय, सामान और हर छोटी सुविधा संभाली—जिससे पूरी यात्रा निर्विघ्न और आनंदमय रही।" },
+  { reg: "in", img: "/images/real-shopping.jpg", catEn: "Wedding & Festive Shopping", catHi: "शादी व त्योहार शॉपिंग साथी", locEn: "South Ex & Chandni Chowk, Delhi", locHi: "साउथ एक्स व चाँदनी चौक, दिल्ली", comp: "Meera Kapoor",
+    hEn: "Full-Day 8-Hour Wedding Market Companion Without the Chaos", hHi: "चाँदनी चौक और साउथ एक्स में 8 घंटे की तनाव-मुक्त शादी शॉपिंग",
+    pEn: "Scenario Journey (anya, Gurugram): Shopping solo across crowded Delhi bridal lanes felt overwhelming. Booking the 8–10 hour Full-Day Companion Pass paired her with Meera & Amit's local route planning—honest color feedback, bag handling, and safe door-to-door comfort.",
+    pHi: "सेवा अनुभव (अनन्या, गुरुग्राम): भीड़ भरे बाज़ारों में अकेले शादी की शॉपिंग करना कठिन था। 8–10 घंटे के फुल-डे प्लान में मीरा के साथ रंग चुनने की ईमानदार सलाह, बैग संभालने की मदद और पूरे दिन दोस्त जैसा सुरक्षित साथ मिला।" },
+  { reg: "in", img: "/images/real-city.jpg", catEn: "Couple & Single City Buddy", catHi: "कपल व सिंगल टूर/इवेंट साथी", locEn: "DLF Phase 4, Gurugram", locHi: "डीएलएफ फेज़ 4, गुरुग्राम", comp: "Amit Pandey",
+    hEn: "A Respectful Platonic Plus-One & Delhi Heritage Day Companion", hHi: "नए शहर में शालीन इवेंट प्लस-वन और दिल्ली भ्रमण साथी",
+    pEn: "Scenario Journey (kabir, Relocated Consultant, Gurugram): New to NCR and wanted intelligent, strictly platonic company to explore Lodhi Art District, cafes, and an evening cultural gathering. Amit made the city feel welcoming from week one.",
+    pHi: "सेवा अनुभव (कबीर, गुरुग्राम): नए शहर में शिफ्ट होने के बाद सप्ताहांत पर शहर घूमने और एक सांस्कृतिक संध्या में साथ जाने के लिए शालीन साथी चाहिए था। अमित के साथ पहले ही हफ्ते दिल्ली-एनसीआर अपना लगने लगा।" },
+  { reg: "in", img: "/images/photo-elder-home.jpg", catEn: "Senior Walks & Tech Help", catHi: "बुजुर्ग सैर, चाय व फ़ोन मदद", locEn: "Indirapuram, Ghaziabad", locHi: "इंदिरापुरम, गाज़ियाबाद", comp: "Meera Kapoor & Amit",
+    hEn: "Twice-Weekly Evening Walks, Chai & Fraud-Safe UPI Coaching", hHi: "सप्ताह में दो बार शाम की सैर, चाय और सुरक्षित स्मार्टफ़ोन मदद",
+    pEn: "Scenario Journey (Mrs. Verma, 68, Indirapuram): With children settled in Bengaluru, afternoons were too quiet. Regular fixed visits brought joyful park walks, fraud-safe WhatsApp/UPI lessons, and warm conversation she looks forward to every Tuesday and Friday.",
+    pHi: "सेवा अनुभव (श्रीमती वर्मा, 68, इंदिरापुरम): बच्चे बाहर होने से घर सूना रहता था। नियमित साप्ताहिक विज़िट से पार्क की सैर, सुरक्षित UPI व वीडियो कॉल सीखना और आत्मीय बातचीत ने उनकी दिनचर्या में फिर से रौनक ला दी।" },
+
+  { reg: "gl", img: "/images/real-listening.jpg", catEn: "Virtual Listening · UK", catHi: "वर्चुअल संवाद · यूके", locEn: "London, United Kingdom", locHi: "लंदन, यूके", comp: "Amit Pandey",
+    hEn: "Late-Evening GMT Virtual Check-Ins During a Tough Winter Abroad", hHi: "लंदन की लंबी सर्दियों में शाम का सुकून भरा वर्चुअल संवाद",
+    pEn: "Scenario Journey (siddharth, Finance Analyst, London): Living solo abroad meant nobody to speak Hindi/English openly with after 9 PM GMT. Weekly 45-minute virtual sessions with Amit provided steady, non-clinical human warmth.",
+    pHi: "सेवा अनुभव (सिद्धार्थ, लंदन): विदेश में अकेले रहते हुए काम के बाद अपनी भाषा में मन की बात कहने वाला कोई नहीं था। अमित के साथ साप्ताहिक 45-मिनट वर्चुअल सेशन ने बिना किसी क्लिनिकल लेबल के सच्चा मानवीय संबल दिया।" },
+  { reg: "gl", img: "/images/photo-elder-home.jpg", catEn: "NRI Family Care · USA", catHi: "NRI परिवार समन्वय · यूएसए", locEn: "New Jersey, USA → Noida", locHi: "न्यू जर्सी, यूएसए → नोएडा", comp: "Amit Pandey",
+    hEn: "Seamless Global Virtual Updates Paired With Parent Check-Ins", hHi: "अमेरिका से नोएडा में माता-पिता की देखभाल और नियमित संवाद",
+    pEn: "Scenario Journey (Vikram & Pooja, New Jersey): Subscribed to a bespoke monthly plan combining EST weekend family coordination calls with Amit and loving check-ins for aging parents back in Noida.",
+    pHi: "सेवा अनुभव (विक्रम व पूजा, न्यू जर्सी): अमेरिका के टाइम ज़ोन के अनुसार अमित के साथ समन्वय कॉल और नोएडा में माता-पिता के नियमित हाल-चाल से पूरे परिवार को मानसिक शांति मिली।" },
+  { reg: "gl", img: "/images/hero-cinema.jpg", catEn: "Expat Loneliness · Canada", catHi: "प्रवासी संवाद · कनाडा", locEn: "Toronto, Canada", locHi: "टोरंटो, कनाडा", comp: "Meera Kapoor",
+    hEn: "One Fixed Familiar Voice Every Sunday Morning EST", hHi: "टोरंटो में हर रविवार सुबह एक परिचित और आत्मीय आवाज़",
+    pEn: "Scenario Journey (Aarti, Graduate Researcher, Toronto): Instead of random listening apps where you repeat your life story to strangers, having one fixed KinlyPal companion every Sunday built real continuity and calm.",
+    pHi: "सेवा अनुभव (आरती, टोरंटो): हर बार किसी अनजान ऐप पर नई शुरुआत करने के बजाय, हर रविवार एक ही स्थायी साथी से बात करने से अपनापन और मानसिक सुकून मिला।" },
+  { reg: "gl", img: "/images/real-city.jpg", catEn: "India Trip Planning · Australia", catHi: "भारत यात्रा साथी · ऑस्ट्रेलिया", locEn: "Melbourne, Australia", locHi: "मेलबर्न, ऑस्ट्रेलिया", comp: "Amit Pandey",
+    hEn: "Pre-Planned Custom India & Rajasthan Tour Buddy for Visiting Couple", hHi: "ऑस्ट्रेलिया से भारत आए कपल के लिए कस्टम टूर बडी",
+    pEn: "Scenario Journey (Raghav & Claire, Melbourne): Started with two virtual planning calls on KinlyPal, then booked Amit's custom India Tour Companion package for a smooth, scam-free Delhi-Agra-Rishikesh cultural journey.",
+    pHi: "सेवा अनुभव (राघव व क्लेयर, मेलबर्न): पहले KinlyPal पर वर्चुअल कॉल से योजना बनाई और भारत आने पर दिल्ली-ऋषिकेश यात्रा के लिए कस्टम टूर बडी सेवा ली—पूरी यात्रा सुरक्षित और यादगार रही।" },
+  { reg: "gl", img: "/images/real-hospital.jpg", catEn: "Founder Desk · UAE", catHi: "सीनियर चेक-इन · दुबई", locEn: "Dubai, UAE", locHi: "दुबई, यूएई", comp: "Amit Pandey",
+    hEn: "Confidential Stress-Relief Conversations for a Busy Founder", hHi: "व्यस्त उद्यमी के लिए गोपनीय और बिना जजमेंट संवाद",
+    pEn: "Scenario Journey (kunal, Entrepreneur, Dubai): High-pressure workdays left zero space to vent safely. Strict confidentiality and calm, non-intimate virtual listening sessions helped clear mental clutter.",
+    pHi: "सेवा अनुभव (कुणाल, दुबई): काम के भारी दबाव के बीच बिना किसी जजमेंट के शांत बातचीत के लिए KinlyPal का फिक्स्ड वर्चुअल प्लान बेहद कारगर साबित हुआ।" },
+  { reg: "gl", img: "/images/real-temple.jpg", catEn: "Spiritual Virtual + Yatra · Singapore", catHi: "तीर्थ योजना · सिंगापुर", locEn: "Singapore", locHi: "सिंगापुर", comp: "Amit Pandey & Meera",
+    hEn: "Organizing Parents' Kashi & Ayodhya Darshan From Overseas", hHi: "सिंगापुर में रहते हुए माता-पिता के काशी-अयोध्या दर्शन का प्रबंध",
+    pEn: "Scenario Journey (Divya, Singapore): Coordinated every detail via KinlyPal virtual calls while Amit accompanied her parents in person from Delhi with live photo and WhatsApp check-ins.",
+    pHi: "सेवा अनुभव (दिव्या, सिंगापुर): विदेश में रहते हुए वर्चुअल कॉल से पूरी योजना बनी और अमित ने दिल्ली से माता-पिता के साथ जाकर सुरक्षित दर्शन कराए।" }
+];
+
+const UI = {
+  en: {
+    bKicker: "12 CATEGORY JOURNEYS + PUBLIC FEEDBACK WALL",
+    bTitle: "HUMAN STORIES ACROSS DELHI-NCR & THE WORLD",
+    bSub: "Explore how Amit Pandey, Meera Kapoor, and our verified desk support singles, seniors, couples, and global NRI families across every service category.",
+    bNote: "Transparency Note: The 12 category cards below illustrate representative real-world companion use cases across our services; community-submitted reviews appear live in the Public Review Wall below.",
+    fAll: "All 12 Stories", fIn: "🇮🇳 Delhi-NCR & India (6)", fGl: "🌍 Global Virtual (6)",
+    withLbl: "Companion:", bookSim: "Book Similar →",
+    rfKicker: "OPEN COMMUNITY FEEDBACK", rfTitle: "SHARE YOUR EXPERIENCE & REVIEW", rfSub: "Met Amit or Meera, or took a virtual session? Leave your honest rating and feedback below—it posts live immediately.",
+    rlStars: "Your Rating *", rlName: "Your Name *", rlCity: "City / Country *", rlComp: "Companion Met", rlSvc: "Service Taken", rlMsg: "Your Story / Feedback *",
+    rfBtn: "Publish My Review →", rfOk: "✓ Thank you! Your review is now live on the wall.",
+    lwKicker: "PUBLIC REVIEW WALL", lwTitle: "RECENT COMMUNITY SUBMISSIONS",
+    emptyWall: "Be the first to share your live review using the form on the left!"
+  },
+  hi: {
+    bKicker: "12 सेवा कहानियाँ + ओपन फ़ीडबैक व रिव्यू वॉल",
+    bTitle: "दिल्ली-एनसीआर और ग्लोबल सेवा अनुभव",
+    bSub: "जानिए कैसे अमित पाण्डेय, मीरा कपूर और हमारी सत्यापित टीम सिंगल्स, बुजुर्गों, कपल्स और विदेश में बसे परिवारों को हर श्रेणी में आत्मीय साथ देते हैं।",
+    bNote: "स्पष्टता नोट: नीचे दिए गए 12 कार्ड हमारी सभी सेवा श्रेणियों के उदाहरणात्मक अनुभव दर्शाते हैं; यूज़र्स द्वारा सीधे सबमिट किए गए लाइव रिव्यू नीचे 'पब्लिक रिव्यू वॉल' में दिखते हैं।",
+    fAll: "सभी 12 कहानियाँ", fIn: "🇮🇳 दिल्ली-एनसीआर व भारत (6)", fGl: "🌍 ग्लोबल वर्चुअल (6)",
+    withLbl: "साथी:", bookSim: "ऐसी सेवा बुक करें →",
+    rfKicker: "ओपन फ़ीडबैक व रिव्यू", rfTitle: "अपना अनुभव और रिव्यू लिखें", rfSub: "यदि आप अमित या मीरा से मिले हैं या वर्चुअल सेशन लिया है, तो यहाँ अपना फ़ीडबैक और स्टार रेटिंग साझा करें।",
+    rlStars: "आपकी रेटिंग *", rlName: "आपका नाम *", rlCity: "शहर / देश *", rlComp: "किस साथी से मिले", rlSvc: "कौन-सी सेवा ली", rlMsg: "आपका अनुभव / फ़ीडबैक *",
+    rfBtn: "मेरा रिव्यू पब्लिश करें →", rfOk: "✓ धन्यवाद! आपका रिव्यू लाइव वॉल पर जुड़ गया है।",
+    lwKicker: "पब्लिक रिव्यू वॉल", lwTitle: "यूज़र्स के ताज़ा फ़ीडबैक",
+    emptyWall: "बाईं ओर दिए फॉर्म से अपना पहला लाइव रिव्यू साझा करें!"
+  }
+};
+
+let lang = "en", filter = (window.location.hostname.toLowerCase().includes("ekpal") ? "in" : "all"), stars = 5;
+
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-hi").classList.toggle("active", l === "hi");
+  render();
+}
+function setFilter(f) {
+  filter = f;
+  ["all","in","gl"].forEach((k) => {
+    document.getElementById("reg-" + k).classList.toggle("active", k === f);
+    document.getElementById("fb-" + k).classList.toggle("active", k === f);
+  });
+  renderStories();
+}
+function setStars(n) { stars = n; renderStars(); }
+function renderStars() {
+  document.getElementById("star-pick").innerHTML = [1,2,3,4,5].map((n) => `
+    <button type="button" class="${n <= stars ? "on" : ""}" onclick="setStars(${n})">★</button>
+  `).join("");
+}
+
+function getReviews() {
+  try { return JSON.parse(localStorage.getItem("kp_live_reviews_v1") || "[]"); } catch { return []; }
+}
+function submitReview(e) {
+  e.preventDefault();
+  const item = {
+    stars,
+    name: document.getElementById("ri-name").value.trim(),
+    city: document.getElementById("ri-city").value.trim(),
+    comp: document.getElementById("ri-comp").value,
+    svc: document.getElementById("ri-svc").value,
+    msg: document.getElementById("ri-msg").value.trim(),
+    date: new Date().toLocaleDateString()
+  };
+  const list = getReviews();
+  list.unshift(item);
+  try { localStorage.setItem("kp_live_reviews_v1", JSON.stringify(list)); } catch {}
+  fetch("/api/bookings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ brand: window.location.hostname || "kinlypal.com", fullName: item.name, contact: "REVIEW-" + item.stars + "★", cityCountry: item.city, ageGroup: item.svc, notes: "[REVIEW for " + item.comp + "] " + item.msg })
+  }).catch(() => {});
+  document.getElementById("rev-form").reset();
+  stars = 5; renderStars();
+  const ok = document.getElementById("rf-ok");
+  ok.style.display = "block"; ok.textContent = UI[lang].rfOk;
+  renderWall();
+}
+
+function renderWall() {
+  const list = getReviews();
+  const el = document.getElementById("live-wall");
+  if (!list.length) {
+    el.innerHTML = `<div class="rev-item"><p style="color:var(--muted);font-size:14px;">${UI[lang].emptyWall}</p></div>`;
+    return;
+  }
+  el.innerHTML = list.map((r) => `
+    <div class="rev-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span class="rev-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+        <span style="font-size:11.5px;color:var(--muted);font-weight:700;">${r.svc} · ${r.comp}</span>
+      </div>
+      <p style="font-size:14px;color:var(--ink);margin-bottom:8px;">"${r.msg.replace(/</g, "&lt;")}"</p>
+      <strong style="font-size:12.5px;color:var(--fox-navy);">— ${r.name.replace(/</g, "&lt;")}, ${r.city.replace(/</g, "&lt;")} (${r.date})</strong>
+    </div>
+  `).join("");
+}
+
+function renderStories() {
+  const t = UI[lang];
+  const rows = STORIES.filter((s) => filter === "all" || s.reg === filter);
+  document.getElementById("stories-grid").innerHTML = rows.map((s) => `
+    <article class="st-card">
+      <img src="${s.img}" alt="" />
+      <div class="st-body">
+        <div class="st-meta">
+          <span class="st-cat">${lang === "hi" ? s.catHi : s.catEn}</span>
+          <span class="st-loc">📍 ${lang === "hi" ? s.locHi : s.locEn}</span>
+        </div>
+        <h3>${lang === "hi" ? s.hHi : s.hEn}</h3>
+        <p>${lang === "hi" ? s.pHi : s.pEn}</p>
+        <div class="st-foot">
+          <span>${t.withLbl} ${s.comp}</span>
+          <a href="/#book" style="color:var(--fox-cobalt);text-decoration:none;">${t.bookSim}</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function render() {
+  const t = UI[lang];
+  const isEkpal = window.location.hostname.toLowerCase().includes("ekpal");
+  document.getElementById("brand-word").textContent = isEkpal ? "EKPAL" : "KINLYPAL";
+  document.getElementById("b-kicker").textContent = t.bKicker;
+  document.getElementById("b-title").textContent = t.bTitle;
+  document.getElementById("b-sub").textContent = t.bSub;
+  document.getElementById("b-note").textContent = t.bNote;
+  document.getElementById("fb-all").textContent = t.fAll;
+  document.getElementById("fb-in").textContent = t.fIn;
+  document.getElementById("fb-gl").textContent = t.fGl;
+  document.getElementById("rf-kicker").textContent = t.rfKicker;
+  document.getElementById("rf-title").textContent = t.rfTitle;
+  document.getElementById("rf-sub").textContent = t.rfSub;
+  document.getElementById("rl-stars").textContent = t.rlStars;
+  document.getElementById("rl-name").textContent = t.rlName;
+  document.getElementById("rl-city").textContent = t.rlCity;
+  document.getElementById("rl-comp").textContent = t.rlComp;
+  document.getElementById("rl-svc").textContent = t.rlSvc;
+  document.getElementById("rl-msg").textContent = t.rlMsg;
+  document.getElementById("rf-btn").textContent = t.rfBtn;
+  document.getElementById("lw-kicker").textContent = t.lwKicker;
+  document.getElementById("lw-title").textContent = t.lwTitle;
+  renderStars();
+  renderStories();
+  renderWall();
+}
+render();
+</script>
+</body>
+</html>
