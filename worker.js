@@ -3,6 +3,8 @@
  * Serves static assets via env.ASSETS and persistent CMS/booking APIs via env.DB.
  */
 
+import { handlePublicSeo } from "./seo-pages.js";
+
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 
 const DEFAULT_CONFIG = {
@@ -491,7 +493,7 @@ export default {
     const path = url.pathname;
 
     if (!path.startsWith("/api/")) {
-      return env.ASSETS.fetch(request);
+      return handlePublicSeo(request, env);
     }
 
     if (!env.DB) {

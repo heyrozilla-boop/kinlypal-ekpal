@@ -264,6 +264,15 @@
 
   footer { background: var(--fox-navy); color: #cbd5e1; padding: 48px 0 58px; border-top: 4px solid var(--sun-gold); }
   .ft-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  .buddy-sec { padding: 42px 0 28px; background: var(--gallery); border-bottom: 1px solid var(--border); }
+  .buddy-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .buddy-pills a {
+    text-decoration: none; background: #fff; border: 1.5px solid var(--border); color: var(--fox-navy);
+    padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+  }
+  .buddy-pills a:hover { background: var(--fox-navy); color: #fff; border-color: var(--fox-navy); }
+  .ft-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; margin-bottom: 16px; }
+  .ft-links a { color: #dbeafe; text-decoration: none; font-size: 12px; font-weight: 700; }
 
   /* ── 30-SECOND CINEMA VIDEO REEL PLAYER MODAL ── */
   .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(6, 17, 43, 0.9); backdrop-filter: blur(12px); display: none; place-items: center; padding: 20px; }
@@ -316,13 +325,9 @@
     </a>
     <nav id="nav-links"></nav>
     <div class="hdr-right">
-      <div class="sw">
+      <div class="sw" id="lang-switch">
         <button type="button" id="lang-en" class="active" onclick="setLang('en')">EN</button>
         <button type="button" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
-      </div>
-      <div class="sw">
-        <button type="button" id="reg-global" class="active" onclick="setRegion('global')">KinlyPal ($)</button>
-        <button type="button" id="reg-in" onclick="setRegion('in')">EkPal (₹)</button>
       </div>
       <a href="#book" class="btn-studio" id="hdr-cta">Book Free Call</a>
     </div>
@@ -336,7 +341,7 @@
   <div class="hero-inner">
     <div class="hero-copy">
       <span class="hero-pill" id="hero-pill"></span>
-      <h1 id="hero-title"></h1>
+      <h1 id="hero-title">A trusted human companion who listens, cares, and walks beside you.</h1>
       <p id="hero-sub"></p>
       <div class="hero-btns">
         <a href="#book" class="btn-gold" id="btn-book"></a>
@@ -355,6 +360,16 @@
 <div class="fox-bar">
   <div class="fox-bar-inner" id="fox-bar"></div>
 </div>
+
+<section class="buddy-sec" id="buddy-services">
+  <div class="shell">
+    <div class="pixar-head" style="margin-bottom:22px;">
+      <span class="kicker" id="buddy-kicker">BUDDY SERVICES</span>
+      <h2 id="buddy-title">DEDICATED COMPANION PAGES</h2>
+    </div>
+    <div class="buddy-pills" id="buddy-pills"></div>
+  </div>
+</section>
 
 <!-- 6 REAL HUMAN TILES + 30s VIDEO REEL -->
 <section class="pixar-sec" id="stories">
@@ -442,9 +457,12 @@
 </section>
 
 <footer>
-  <div class="shell ft-row">
-    <span id="ft-copy"></span>
-    <span id="ft-note"></span>
+  <div class="shell">
+    <div class="ft-links" id="ft-buddy-links"></div>
+    <div class="ft-row">
+      <span id="ft-copy"></span>
+      <span id="ft-note"></span>
+    </div>
   </div>
 </footer>
 <a href="https://wa.me/919217545701" target="_blank" rel="noopener noreferrer" style="position:fixed;right:18px;bottom:18px;z-index:90;background:#16a34a;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,0.28);">💬 WhatsApp</a>
@@ -488,9 +506,9 @@ const SLIDES = [
 
 const DATA = {
   en: {
-    nav: [["#stories", "Services"], ["#who", "Who We Help"], ["#plans", "Plans"], ["/stories.html", "Stories & Reviews"], ["#book", "Book Call"]],
+    nav: [["#stories", "Services"], ["#buddy-services", "Buddy Services"], ["#who", "Who We Help"], ["#plans", "Plans"], ["/stories.html", "Stories & Reviews"], ["#book", "Book Call"]],
     hdrCta: "Book Free Call", bookBtn: "Book Free 10-Min Call", playBtn: "Explore Services", waBtn: "WhatsApp Now",
-    foxBar: ["100% PLATONIC & NON-INTIMATE", "CHARDHAM & INDIA TOUR BUDDY", "COMPANION FOR COUPLES & SINGLES", "POLICE VERIFIED"],
+    foxBar: ["100% PLATONIC & NON-INTIMATE", "DELHI NCR IN-PERSON BUDDY", "VIRTUAL COMPANIONSHIP ACROSS INDIA", "POLICE VERIFIED"],
     stKicker: "OUR CORE SERVICES · 100% PLATONIC & VERIFIED", stTitle: "EVERY MOMENT DESERVES REAL COMPANY", stSub: "Click any service below to explore how your dedicated companion steps in.",
     stories: [
       { img: "/images/real-listening.jpg", altImgs: ["/images/real-listening.jpg","/images/real-city.jpg","/images/real-listening.jpg","/images/hero-cinema.jpg"], tag: "PLATONIC & NON-INTIMATE · 0:30", t: "Non-Intimate Meetings, Listening & Full-Day Company", d: "For singles or anyone feeling lonely: sit together at a cafe, share openly, or spend a calm 8–10 hour day with a strictly platonic companion.", scenes: [["0:00 · Heavy Quiet Days", "Feeling lonely or overwhelmed in a busy city with nobody to sit and talk with openly."], ["0:08 · 100% Platonic & Safe", "Book a strictly non-intimate, police-verified companion for a cafe meet or full day."], ["0:16 · Unhurried Listening", "Share your thoughts over chai, walk together, and feel genuinely heard without judgment."], ["0:24 · Lighter & Connected", "Real human warmth and dignity—zero clinical labels, zero awkwardness."]] },
@@ -543,11 +561,11 @@ const DATA = {
     fLabels: ["Your Name *", "WhatsApp / Phone *", "Email Address *", "City / Country", "Service Category", "Notes (Timing, Tour Dates, or Preferences)"],
     bkSubmit: "Request Free 10-Min Call →",
     ftCopy: "© 2026 KinlyPal & EkPal — Strictly Platonic, Non-Intimate & Non-Clinical Human Companion Platform",
-    ftNote: "hello@kinlypal.com · +91 92175 45701",
+    ftNote: "hello@ekpal.in · +91 92175 45701",
     mCta: "Book This Service →"
   },
   hi: {
-    nav: [["#stories", "सेवाएँ"], ["#who", "किसके लिए"], ["#plans", "प्लान्स"], ["/stories.html", "कहानियाँ व रिव्यू"], ["#book", "कॉल बुक करें"]],
+    nav: [["#stories", "सेवाएँ"], ["#buddy-services", "बडी सेवाएँ"], ["#who", "किसके लिए"], ["#plans", "प्लान्स"], ["/stories.html", "कहानियाँ व रिव्यू"], ["#book", "कॉल बुक करें"]],
     hdrCta: "मुफ़्त कॉल बुक करें", bookBtn: "मुफ़्त 10-मिनट कॉल बुक करें", playBtn: "सेवाएँ देखें", waBtn: "व्हाट्सऐप करें",
     foxBar: ["100% प्लेटोनिक व नॉन-इंटिमेट", "चारधाम व भारत टूर बडी", "कपल्स व सिंगल्स साथी", "पुलिस वेरिफाइड"],
     stKicker: "हमारी मुख्य सेवाएँ · 100% प्लेटोनिक व सत्यापित", stTitle: "हर पल को चाहिए एक सच्चा साथी", stSub: "नीचे किसी भी सेवा पर क्लिक करके पूरा विवरण देखें।",
@@ -602,24 +620,41 @@ const DATA = {
     fLabels: ["आपका नाम *", "व्हाट्सऐप / फ़ोन नंबर *", "ईमेल पता *", "शहर / देश", "सेवा श्रेणी", "विशेष विवरण (समय या यात्रा तिथि)"],
     bkSubmit: "मुफ़्त 10-मिनट कॉल का अनुरोध करें →",
     ftCopy: "© 2026 KinlyPal व EkPal — पूर्णतः प्लेटोनिक, नॉन-इंटिमेट व नॉन-क्लिनिकल ह्यूमन कम्पेनियन प्लेटफ़ॉर्म",
-    ftNote: "hello@kinlypal.com · +91 92175 45701",
+    ftNote: "hello@ekpal.in · +91 92175 45701",
     mCta: "यह सेवा बुक करें →"
   }
 };
 
-let lang = "en", region = (window.location.hostname.toLowerCase().includes("ekpal") ? "in" : "global"), slideIdx = 0, audIdx = 0;
+const BUDDY_PAGES = [
+  ["/full-day-buddy", "Full-Day Buddy", "फुल-डे साथी"],
+  ["/bazaar-buddy", "Bazaar Buddy", "बाज़ार साथी"],
+  ["/companion-buddy", "Companion Buddy", "साथी बडी"],
+  ["/coffee-buddy", "Coffee Buddy", "कॉफ़ी साथी"],
+  ["/lunch-buddy", "Lunch Buddy", "लंच साथी"],
+  ["/dinner-buddy", "Dinner Buddy", "डिनर साथी"],
+  ["/movie-buddy", "Movie Buddy", "मूवी साथी"],
+  ["/weekend-buddy", "Weekend Buddy", "वीकेंड साथी"],
+  ["/holiday-buddy", "Holiday Buddy", "हॉलिडे साथी"],
+  ["/tour-and-vacation-buddy", "Tour & Vacation Buddy", "टूर व वैकेशन साथी"],
+  ["/nri-delhi-ncr-bookings", "NRI Delhi NCR Bookings", "एनआरआई दिल्ली एनसीआर बुकिंग"]
+];
+
+const HOST = window.location.hostname.toLowerCase();
+const IS_EKPAL = HOST.includes("ekpal");
+let lang = "en", region = (IS_EKPAL ? "in" : "global"), slideIdx = 0, audIdx = 0;
+if (!IS_EKPAL) {
+  const langSwitch = document.getElementById("lang-switch");
+  if (langSwitch) langSwitch.style.display = "none";
+}
 let reelTimer = null, reelSec = 0, reelPlaying = false, voiceEnabled = true, activeReelIdx = 0;
 
 function setLang(l) {
+  if (!IS_EKPAL) l = "en";
   lang = l; document.documentElement.lang = l;
-  document.getElementById("lang-en").classList.toggle("active", l === "en");
-  document.getElementById("lang-hi").classList.toggle("active", l === "hi");
-  render();
-}
-function setRegion(r) {
-  region = r;
-  document.getElementById("reg-global").classList.toggle("active", r === "global");
-  document.getElementById("reg-in").classList.toggle("active", r === "in");
+  const enBtn = document.getElementById("lang-en");
+  if (enBtn) enBtn.classList.toggle("active", l === "en");
+  const hiBtn = document.getElementById("lang-hi");
+  if (hiBtn) hiBtn.classList.toggle("active", l === "hi");
   render();
 }
 function setSlide(i) { slideIdx = (i + SLIDES.length) % SLIDES.length; renderHero(); }
@@ -765,13 +800,22 @@ function render() {
   const isGlobal = region === "global";
   document.getElementById("brand-word").textContent = isGlobal ? "KINLYPAL" : "EKPAL";
   document.getElementById("nav-links").innerHTML = t.nav.map((n) => `<a href="${n[0]}">${n[1]}</a>`).join("");
+  const buddyLabel = lang === "hi" ? 2 : 1;
+  document.getElementById("buddy-kicker").textContent = lang === "hi" ? "बडी सेवाएँ" : "BUDDY SERVICES";
+  document.getElementById("buddy-title").textContent = lang === "hi" ? "समर्पित साथी पेज" : "DEDICATED COMPANION PAGES";
+  const buddyHtml = BUDDY_PAGES.map((p) => `<a href="${p[0]}">${p[buddyLabel]}</a>`).join("");
+  document.getElementById("buddy-pills").innerHTML = buddyHtml;
+  document.getElementById("ft-buddy-links").innerHTML = buddyHtml;
   document.getElementById("hdr-cta").textContent = t.hdrCta;
   document.getElementById("btn-book").textContent = t.bookBtn;
   document.getElementById("btn-play").textContent = t.playBtn;
   document.getElementById("btn-wa").textContent = t.waBtn;
   renderHero();
 
-  document.getElementById("fox-bar").innerHTML = t.foxBar.map((x) => `<span><i>✦</i> ${x}</span>`).join("");
+  const foxBar = isGlobal
+    ? ["100% PLATONIC & NON-INTIMATE", "VIRTUAL COMPANIONSHIP ABROAD", "DELHI NCR VISITOR BOOKINGS", "POLICE VERIFIED"]
+    : t.foxBar;
+  document.getElementById("fox-bar").innerHTML = foxBar.map((x) => `<span><i>✦</i> ${x}</span>`).join("");
 
   document.getElementById("st-kicker").textContent = t.stKicker;
   document.getElementById("st-title").textContent = t.stTitle;
@@ -837,7 +881,9 @@ function render() {
 
   document.getElementById("bk-kicker").textContent = t.bkKicker;
   document.getElementById("bk-title").textContent = t.bkTitle;
-  document.getElementById("bk-sub").textContent = t.bkSub;
+  document.getElementById("bk-sub").textContent = isGlobal
+    ? "Share whether you need virtual companionship abroad or a Delhi NCR booking for a visit or for loved ones living in NCR."
+    : t.bkSub;
   document.getElementById("bk-direct").textContent = t.bkDirect;
   document.getElementById("bk-info").textContent = (isGlobal ? "hello@kinlypal.com" : "hello@ekpal.in") + " · +91 92175 45701";
   document.getElementById("bk-wa").textContent = t.bkWa;
@@ -846,10 +892,11 @@ function render() {
   });
   document.getElementById("i-cat").innerHTML = t.stories.map((s) => `<option>${s.t}</option>`).join("");
   document.getElementById("bk-submit").textContent = t.bkSubmit;
-  document.getElementById("ft-copy").textContent = t.ftCopy;
-  document.getElementById("ft-note").textContent = t.ftNote;
+  document.getElementById("ft-copy").textContent = isGlobal
+    ? "© 2026 KinlyPal — Strictly Platonic, Non-Intimate & Non-Clinical Human Companion Platform"
+    : (lang === "hi" ? "© 2026 EkPal — पूर्णतः प्लेटोनिक, नॉन-इंटिमेट व नॉन-क्लिनिकल ह्यूमन कम्पेनियन प्लेटफ़ॉर्म" : "© 2026 EkPal — Strictly Platonic, Non-Intimate & Non-Clinical Human Companion Platform");
+  document.getElementById("ft-note").textContent = (isGlobal ? "hello@kinlypal.com" : "hello@ekpal.in") + " · +91 92175 45701";
 }
-if (region === "in") { document.getElementById("reg-global").classList.remove("active"); document.getElementById("reg-in").classList.add("active"); }
 render();
 setInterval(() => { slideIdx = (slideIdx + 1) % SLIDES.length; renderHero(); }, 6500);
 </script>

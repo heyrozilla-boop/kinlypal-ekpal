@@ -68,6 +68,8 @@
   .rev-item { background: var(--gallery); border: 1px solid var(--border); border-left: 4px solid var(--sun-gold); border-radius: 16px; padding: 18px 20px; }
   .rev-stars { color: #f59e0b; font-size: 15px; letter-spacing: 2px; }
   footer { background: var(--fox-navy); color: #cbd5e1; padding: 40px 0; border-top: 4px solid var(--sun-gold); font-size: 13px; text-align: center; }
+  .ft-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; margin-bottom: 14px; }
+  .ft-links a { color: #dbeafe; text-decoration: none; font-size: 12px; font-weight: 700; }
   @media (max-width: 960px) { .stories-grid, .rev-layout, .f-grid { grid-template-columns: 1fr; } nav { display: none; } }
 </style>
 </head>
@@ -81,11 +83,12 @@
     <nav>
       <a href="/" id="nav-home">Home</a>
       <a href="/#stories" id="nav-svc">Services</a>
+      <a href="/#buddy-services" id="nav-buddy">Buddy Services</a>
       <a href="/#plans" id="nav-plans">Plans</a>
       <a href="#share-review" id="nav-rev">Write a Review</a>
     </nav>
     <div class="hdr-right">
-      <div class="sw">
+      <div class="sw" id="lang-switch">
         <button type="button" id="lang-en" class="active" onclick="setLang('en')">EN</button>
         <button type="button" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
       </div>
@@ -102,7 +105,7 @@
 <section class="banner">
   <div class="shell">
     <span class="kicker" id="b-kicker"></span>
-    <h1 id="b-title"></h1>
+    <h1 id="b-title">Human stories across Delhi NCR and the world</h1>
     <p id="b-sub"></p>
     <span class="note-pill" id="b-note"></span>
   </div>
@@ -163,7 +166,10 @@
 </section>
 
 <footer>
-  <div class="shell">© 2026 KinlyPal &amp; EkPal — Strictly Non-Intimate, Non-Clinical Human Companion Platform · hello@kinlypal.com · +91 92175 45701</div>
+  <div class="shell">
+    <div class="ft-links" id="ft-buddy-links"></div>
+    <div id="ft-note">© 2026 Companion Platform — Strictly Non-Intimate, Non-Clinical Human Companion Platform · +91 92175 45701</div>
+  </div>
 </footer>
 <a href="https://wa.me/919217545701" target="_blank" rel="noopener noreferrer" style="position:fixed;right:18px;bottom:18px;z-index:90;background:#16a34a;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,0.28);">💬 WhatsApp</a>
 
@@ -249,12 +255,34 @@ const UI = {
   }
 };
 
-let lang = "en", filter = (window.location.hostname.toLowerCase().includes("ekpal") ? "in" : "all"), stars = 5;
+const HOST = window.location.hostname.toLowerCase();
+const IS_EKPAL = HOST.includes("ekpal");
+let lang = "en", filter = (IS_EKPAL ? "in" : "gl"), stars = 5;
+if (!IS_EKPAL) {
+  const langSwitch = document.getElementById("lang-switch");
+  if (langSwitch) langSwitch.style.display = "none";
+}
+const BUDDY_PAGES = [
+  ["/full-day-buddy", "Full-Day Buddy"],
+  ["/bazaar-buddy", "Bazaar Buddy"],
+  ["/companion-buddy", "Companion Buddy"],
+  ["/coffee-buddy", "Coffee Buddy"],
+  ["/lunch-buddy", "Lunch Buddy"],
+  ["/dinner-buddy", "Dinner Buddy"],
+  ["/movie-buddy", "Movie Buddy"],
+  ["/weekend-buddy", "Weekend Buddy"],
+  ["/holiday-buddy", "Holiday Buddy"],
+  ["/tour-and-vacation-buddy", "Tour & Vacation Buddy"],
+  ["/nri-delhi-ncr-bookings", "NRI Delhi NCR Bookings"]
+];
 
 function setLang(l) {
+  if (!IS_EKPAL) l = "en";
   lang = l; document.documentElement.lang = l;
-  document.getElementById("lang-en").classList.toggle("active", l === "en");
-  document.getElementById("lang-hi").classList.toggle("active", l === "hi");
+  const enBtn = document.getElementById("lang-en");
+  if (enBtn) enBtn.classList.toggle("active", l === "en");
+  const hiBtn = document.getElementById("lang-hi");
+  if (hiBtn) hiBtn.classList.toggle("active", l === "hi");
   render();
 }
 function setFilter(f) {
@@ -346,6 +374,8 @@ function render() {
   const t = UI[lang];
   const isEkpal = window.location.hostname.toLowerCase().includes("ekpal");
   document.getElementById("brand-word").textContent = isEkpal ? "EKPAL" : "KINLYPAL";
+  document.getElementById("ft-buddy-links").innerHTML = BUDDY_PAGES.map((p) => `<a href="${p[0]}">${p[1]}</a>`).join("");
+  document.getElementById("ft-note").textContent = `© 2026 ${isEkpal ? "EkPal" : "KinlyPal"} — Strictly Non-Intimate, Non-Clinical Human Companion Platform · ${isEkpal ? "hello@ekpal.in" : "hello@kinlypal.com"} · +91 92175 45701`;
   document.getElementById("b-kicker").textContent = t.bKicker;
   document.getElementById("b-title").textContent = t.bTitle;
   document.getElementById("b-sub").textContent = t.bSub;
