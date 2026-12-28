@@ -35,7 +35,8 @@ def dispatch_request(method: str, path: str, body=None, headers=None):
         hdrs.setdefault("Content-Type", "application/json")
         hdrs["Content-Length"] = str(len(payload))
 
-    lines = [f"{method} {path} HTTP/1.1", "Host: 127.0.0.1:8000"]
+    host = hdrs.pop("Host", "127.0.0.1:8000")
+    lines = [f"{method} {path} HTTP/1.1", f"Host: {host}"]
     for k, v in hdrs.items():
         lines.append(f"{k}: {v}")
     raw = ("\r\n".join(lines) + "\r\n\r\n").encode("utf-8") + payload
@@ -157,6 +158,93 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 401)
         status, _ = dispatch_request("POST", "/api/admin/login", body={"pin": "5678"})
         self.assertEqual(status, 200)
+
+    def test_seo_routes_brand_files_and_redirect(self) -> None:
+        pledge = "100% Strictly Non-Intimate · Non-Physical · Platonic Companionship"
+        routes = [
+            "/full-day-buddy",
+            "/bazaar-buddy",
+            "/companion-buddy",
+            "/coffee-buddy",
+            "/lunch-buddy",
+            "/dinner-buddy",
+            "/movie-buddy",
+            "/weekend-buddy",
+            "/holiday-buddy",
+            "/tour-and-vacation-buddy",
+            "/nri-delhi-ncr-bookings",
+        ]
+        for host, brand, email, other_email in (
+            ("ekpal.in", "EkPal", "hello@ekpal.in", "hello@kinlypal.com"),
+            ("kinlypal.com", "KinlyPal", "hello@kinlypal.com", "hello@ekpal.in"),
+        ):
+            for route in routes:
+                status, html = dispatch_request("GET", route, headers={"Host": host})
+                self.assertEqual(status, 200, f"{host}{route}")
+                self.assertIn(pledge, html)
+                self.assertIn(f"<h1>", html)
+                self.assertIn("Who it's for", html)
+                self.assertIn("Where &", html)
+                self.assertIn("How it works", html)
+                self.assertIn("FAQ", html)
+                self.assertIn('"@type": "Service"', html)
+                self.assertIn('"@type": "FAQPage"', html)
+                self.assertIn("SpeakableSpecification", html)
+                self.assertIn(brand, html)
+                self.assertIn(email, html)
+                self.assertNotIn(other_email, html)
+                for other in routes:
+                    self.assertIn(f'href="{other}"', html)
+                if host == "kinlypal.com":
+                    self.assertNotRegex(html, r"[\u0900-\u097F]")
+                    self.assertIn("abroad", html.lower())
+                else:
+                    self.assertIn("Delhi", html)
+
+            status, robots = dispatch_request("GET", "/robots.txt", headers={"Host": host})
+            self.assertEqual(status, 200)
+            self.assertIn(f"Sitemap: https://{host}/sitemap.xml", robots)
+
+            status, sitemap = dispatch_request("GET", "/sitemap.xml", headers={"Host": host})
+            self.assertEqual(status, 200)
+            self.assertIn(f"https://{host}/stories.html", sitemap)
+            for route in routes:
+                self.assertIn(f"https://{host}{route}", sitemap)
+
+            status, llms = dispatch_request("GET", "/llms.txt", headers={"Host": host})
+            self.assertEqual(status, 200)
+            self.assertIn(pledge, llms)
+            self.assertIn(email, llms)
+
+            status, home = dispatch_request("GET", "/", headers={"Host": host})
+            self.assertEqual(status, 200)
+            self.assertIn(f'rel="canonical" href="https://{host}/"', home)
+            self.assertIn(email, home)
+            self.assertRegex(home, r"<h1[^>]*>[^<]+</h1>")
+            self.assertIn("Buddy Services", home)
+            if host == "kinlypal.com":
+                self.assertIn("people living abroad", home.lower())
+            else:
+                self.assertIn("walks beside you", home.lower())
+
+            status, stories = dispatch_request("GET", "/stories.html", headers={"Host": host})
+            self.assertEqual(status, 200)
+            self.assertIn(f'rel="canonical" href="https://{host}/stories.html"', stories)
+            self.assertRegex(stories, r"<h1[^>]*>[^<]+</h1>")
+            if host == "kinlypal.com":
+                self.assertNotRegex(home, r"[\u0900-\u097F]")
+                self.assertNotRegex(stories, r"[\u0900-\u097F]")
+
+        status, _ = dispatch_request("GET", "/vacation-buddy", headers={"Host": "ekpal.in"})
+        self.assertEqual(status, 301)
+
+        status, hi_html = dispatch_request("GET", "/full-day-buddy?lang=hi", headers={"Host": "ekpal.in"})
+        self.assertEqual(status, 200)
+        self.assertIn("फुल-डे साथी", hi_html)
+
+        status, kin_hi = dispatch_request("GET", "/full-day-buddy?lang=hi", headers={"Host": "kinlypal.com"})
+        self.assertEqual(status, 200)
+        self.assertNotRegex(kin_hi, r"[\u0900-\u097F]")
 
 
 if __name__ == "__main__":

@@ -12,6 +12,8 @@ import secrets
 import sqlite3
 import time
 
+import seo_pages
+
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = (BASE_DIR / "public").resolve()
 DATA_DIR = BASE_DIR / "data"
@@ -534,9 +536,42 @@ class PlatformHandler(BaseHTTPRequestHandler):
             return False
         return True
 
+    def send_text(self, status: int, body: str, content_type: str) -> None:
+        data = body.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
+        host = seo_pages.host_from_headers(self.headers)
+        lang = seo_pages.lang_from_query(parsed.query)
+        clean_path = seo_pages.normalize_path(path)
+
+        if clean_path == "/vacation-buddy":
+            self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+            self.send_header("Location", "/tour-and-vacation-buddy")
+            self.end_headers()
+            return
+
+        if clean_path == "/robots.txt":
+            self.send_text(HTTPStatus.OK, seo_pages.render_robots(host), "text/plain; charset=utf-8")
+            return
+        if clean_path == "/sitemap.xml":
+            self.send_text(HTTPStatus.OK, seo_pages.render_sitemap(host), "application/xml; charset=utf-8")
+            return
+        if clean_path == "/llms.txt":
+            self.send_text(HTTPStatus.OK, seo_pages.render_llms(host), "text/plain; charset=utf-8")
+            return
+
+        seo_html = seo_pages.render_seo_page(clean_path, host, lang)
+        if seo_html:
+            self.send_text(HTTPStatus.OK, seo_html, "text/html; charset=utf-8")
+            return
 
         if path == "/api/health":
             self.send_json(HTTPStatus.OK, {"ok": True})
@@ -806,6 +841,16 @@ class PlatformHandler(BaseHTTPRequestHandler):
 
         content_type, _ = mimetypes.guess_type(str(target))
         data = target.read_bytes()
+        host = seo_pages.host_from_headers(self.headers)
+        lang = seo_pages.lang_from_query(urlparse(self.path).query)
+        if clean in ("index.html",) or raw_path in ("/", ""):
+            html = seo_pages.inject_homepage_seo(data.decode("utf-8"), host, lang)
+            data = html.encode("utf-8")
+            content_type = "text/html"
+        elif clean == "stories.html":
+            html = seo_pages.inject_stories_seo(data.decode("utf-8"), host, lang)
+            data = html.encode("utf-8")
+            content_type = "text/html"
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", f"{content_type or 'application/octet-stream'}; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
