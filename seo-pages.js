@@ -476,7 +476,8 @@ export function htmlResponse(body, status = 200, contentType = "text/html; chars
 
 export async function handlePublicSeo(request, env) {
   const url = new URL(request.url);
-  const host = request.headers.get("Host") || url.hostname;
+  const forwarded = (request.headers.get("X-Forwarded-Host") || "").split(",")[0].trim();
+  const host = forwarded || request.headers.get("Host") || url.hostname;
   const path = normalizePath(url.pathname);
   const lang = url.searchParams.get("lang") === "hi" ? "hi" : "en";
 
@@ -502,8 +503,9 @@ export async function handlePublicSeo(request, env) {
     const html = await assetRes.text();
     return htmlResponse(injectHomepageSeo(html, host, lang));
   }
-  if (path === "/stories.html") {
-    const assetRes = await env.ASSETS.fetch(request);
+  if (path === "/stories.html" || path === "/stories") {
+    const assetUrl = new URL("/stories.html", url.origin);
+    const assetRes = await env.ASSETS.fetch(new Request(assetUrl, request));
     const html = await assetRes.text();
     return htmlResponse(injectStoriesSeo(html, host, lang));
   }

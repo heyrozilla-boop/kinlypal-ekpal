@@ -558,6 +558,10 @@ class PlatformHandler(BaseHTTPRequestHandler):
             self.end_headers()
             return
 
+        if clean_path == "/stories":
+            self.serve_static("/stories.html")
+            return
+
         if clean_path == "/robots.txt":
             self.send_text(HTTPStatus.OK, seo_pages.render_robots(host), "text/plain; charset=utf-8")
             return
@@ -851,6 +855,26 @@ class PlatformHandler(BaseHTTPRequestHandler):
             html = seo_pages.inject_stories_seo(data.decode("utf-8"), host, lang)
             data = html.encode("utf-8")
             content_type = "text/html"
+        elif clean == "cards.html":
+            html = seo_pages.inject_simple_page_seo(
+                data.decode("utf-8"),
+                host,
+                "/cards.html",
+                "Executive Visiting Cards — EkPal.in & KinlyPal.com",
+                "Printable visiting cards for EkPal.in and KinlyPal.com strictly non-intimate human companionship.",
+            )
+            data = html.encode("utf-8")
+            content_type = "text/html"
+        elif clean == "admin.html":
+            html = seo_pages.inject_simple_page_seo(
+                data.decode("utf-8"),
+                host,
+                "/admin",
+                "Admin Dashboard — EkPal.in & KinlyPal.com",
+                "Admin dashboard for EkPal.in and KinlyPal.com bookings and site content.",
+            )
+            data = html.encode("utf-8")
+            content_type = "text/html"
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", f"{content_type or 'application/octet-stream'}; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
@@ -863,6 +887,7 @@ def run() -> None:
     init_db()
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8000"))
+    # Production on the VPS binds locally; nginx terminates TLS and proxies here.
     server = ThreadingHTTPServer((host, port), PlatformHandler)
     print(f"EkPal & KinlyPal server running at http://{host}:{port}")
     try:

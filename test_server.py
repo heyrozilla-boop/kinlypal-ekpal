@@ -189,6 +189,8 @@ class ServerTests(unittest.TestCase):
                 self.assertIn("FAQ", html)
                 self.assertIn('"@type": "Service"', html)
                 self.assertIn('"@type": "FAQPage"', html)
+                self.assertIn(f'rel="canonical" href="https://{host}{route}"', html)
+                self.assertNotIn("Real Human Companionship", html)
                 self.assertIn("SpeakableSpecification", html)
                 self.assertIn(brand, html)
                 self.assertIn(email, html)
@@ -220,17 +222,27 @@ class ServerTests(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertIn(f'rel="canonical" href="https://{host}/"', home)
             self.assertIn(email, home)
+            self.assertIn("Strictly Non-Intimate Human Companionship", home)
+            self.assertIn("SIT TOGETHER. BE HEARD. NEVER FEEL ALONE.", home)
             self.assertRegex(home, r"<h1[^>]*>[^<]+</h1>")
             self.assertIn("Buddy Services", home)
+            self.assertIn("CHARDHAM & INDIA TOUR BUDDY", home)
             if host == "kinlypal.com":
-                self.assertIn("people living abroad", home.lower())
+                self.assertIn("K I N L Y P A L · Strictly Non-Intimate Human Companionship", home)
+                self.assertIn("people abroad", home.lower())
             else:
-                self.assertIn("walks beside you", home.lower())
+                self.assertIn("E K P A L · Strictly Non-Intimate Human Companionship", home)
+                self.assertIn("Delhi NCR", home)
 
             status, stories = dispatch_request("GET", "/stories.html", headers={"Host": host})
             self.assertEqual(status, 200)
             self.assertIn(f'rel="canonical" href="https://{host}/stories.html"', stories)
+            self.assertIn("HUMAN STORIES ACROSS DELHI-NCR", stories)
             self.assertRegex(stories, r"<h1[^>]*>[^<]+</h1>")
+
+            status, stories_alias = dispatch_request("GET", "/stories", headers={"Host": host})
+            self.assertEqual(status, 200)
+            self.assertIn("Stories &amp; Community Feedback", stories_alias)
             if host == "kinlypal.com":
                 self.assertNotRegex(home, r"[\u0900-\u097F]")
                 self.assertNotRegex(stories, r"[\u0900-\u097F]")
