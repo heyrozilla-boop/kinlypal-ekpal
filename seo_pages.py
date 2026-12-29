@@ -9,8 +9,21 @@ import json
 
 BASE_DIR = Path(__file__).resolve().parent
 SEO_CONTENT = json.loads((BASE_DIR / "seo-content.json").read_text(encoding="utf-8"))
+BLOG_CONTENT = json.loads((BASE_DIR / "blog-content.json").read_text(encoding="utf-8"))
 PLEDGE = SEO_CONTENT["pledge"]
 SEO_PATHS = [page["path"] for page in SEO_CONTENT["pages"]]
+INDEXNOW_KEY = "fab074c290f50798a742824f8d1f93ab"
+LASTMOD = "2026-12-29"
+APEX_HOSTS = {"ekpal.in", "kinlypal.com"}
+GOOGLE_SITE_VERIFICATION = {
+    "ekpal": "6ZXcphE8Y1KohIeParTqA7YEw5qQYOYkL_BZVeRTQwg",
+    "kinlypal": "Cn0Sw-k3O_SxYaEy9PGARA4-QDZsLStSGuQlk3AAgDE",
+}
+FONT_CSS = (
+    "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800"
+    "&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap"
+)
+KINLYPAL_HINDI_BLOG_REDIRECT = "/blog/arrange-companion-for-elderly-parent-delhi-ncr-while-living-abroad"
 
 
 def resolve_brand(hostname: str) -> dict:
@@ -151,6 +164,26 @@ def _shared_css() -> str:
   .ft-links a { color: #dbeafe; text-decoration: none; font-size: 12px; font-weight: 700; }
   .ft-note { text-align: center; font-size: 13px; }
   @media (max-width: 860px) { nav { display: none; } .banner { padding: 48px 0 40px; } }
+  .blog-wrap { max-width: 820px; margin: 0 auto; }
+  .post-list { display: grid; gap: 18px; }
+  .post-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; box-shadow: 0 6px 20px rgba(6,17,43,0.05); }
+  .post-card h2 { font-family: "Montserrat", "Noto Sans Devanagari", sans-serif; font-size: 21px; line-height: 1.35; margin-bottom: 6px; }
+  .post-card h2 a { color: var(--fox-navy); text-decoration: none; }
+  .post-card h2 a:hover { color: var(--fox-cobalt); }
+  .post-meta { color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 10px; }
+  .post-card p { color: #374151; }
+  .read-link { display: inline-block; margin-top: 12px; color: var(--fox-cobalt); font-weight: 800; font-size: 13px; text-decoration: none; }
+  .article h2 { font-family: "Montserrat", "Noto Sans Devanagari", sans-serif; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; margin: 34px 0 12px; color: var(--fox-navy); }
+  .article p { margin: 0 0 14px; color: #1f2937; font-size: 16px; }
+  .article ul, .article ol { padding-left: 22px; display: grid; gap: 8px; margin: 0 0 16px; color: #1f2937; }
+  .article a { color: var(--fox-cobalt); }
+  .article-pledge { background: var(--gallery); border-left: 4px solid var(--sun-gold); border-radius: 10px; padding: 12px 16px; font-weight: 700; color: var(--fox-navy); margin-bottom: 22px; }
+  .crumb { font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+  .crumb a { color: #dbeafe; text-decoration: none; }
+  .lang-option { display: inline-block; margin-top: 16px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--sun-gold); color: #ffe082; font-weight: 800; font-size: 13px; text-decoration: none; }
+  .post-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .post-links .read-link { margin-top: 0; }
+  .post-links .hi-link { color: var(--fox-navy); font-weight: 800; font-size: 13px; text-decoration: none; border: 1.5px solid var(--border); border-radius: 999px; padding: 5px 14px; }
 """
 
 
@@ -162,7 +195,7 @@ def render_seo_page(pathname: str, hostname: str, lang: str = "en") -> str | Non
     brand = resolve_brand(hostname)
     use_lang = "hi" if brand["hindi"] and lang == "hi" else "en"
     copy = _locale_copy(page, brand, use_lang)
-    canonical = f"{brand['origin']}{path}"
+    canonical = page_url(brand, path, use_lang)
     who_title = "यह सेवा किसके लिए है" if use_lang == "hi" else "Who it's for"
     where_title = "कहाँ और कैसे" if use_lang == "hi" else "Where & how"
     how_title = "यह कैसे काम करता है" if use_lang == "hi" else "How it works"
@@ -234,19 +267,21 @@ def render_seo_page(pathname: str, hostname: str, lang: str = "en") -> str | Non
   <title>{escape(copy["title"])}</title>
   <meta name="description" content="{escape(copy["description"])}" />
   <link rel="canonical" href="{escape(canonical)}" />
+  {hreflang_links(brand, path)}
+  {verification_tag(brand)}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{escape(brand["name"])}" />
   <meta property="og:title" content="{escape(copy["title"])}" />
   <meta property="og:description" content="{escape(copy["description"])}" />
   <meta property="og:url" content="{escape(canonical)}" />
   <meta property="og:locale" content="{locale}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="{escape(og_image(brand))}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{escape(copy["title"])}" />
   <meta name="twitter:description" content="{escape(copy["description"])}" />
+  <meta name="twitter:image" content="{escape(og_image(brand))}" />
   <script type="application/ld+json">{_json_ld(graph)}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  {font_links()}
   <style>{_shared_css()}</style>
 </head>
 <body>
@@ -264,6 +299,7 @@ def render_seo_page(pathname: str, hostname: str, lang: str = "en") -> str | Non
       <a href="/">Home</a>
       <a href="/#buddy-services">Buddy Services</a>
       <a href="/stories.html">Stories</a>
+      <a href="/blog">{"ब्लॉग" if use_lang == "hi" else "Blog"}</a>
       <a href="/#book">Book Call</a>
     </nav>
     <div class="hdr-right">
@@ -304,21 +340,80 @@ def render_seo_page(pathname: str, hostname: str, lang: str = "en") -> str | Non
 
 def render_robots(hostname: str) -> str:
     brand = resolve_brand(hostname)
-    return f"User-agent: *\nAllow: /\nSitemap: {brand['origin']}/sitemap.xml\n"
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        "Disallow: /api/\n"
+        f"Sitemap: {brand['origin']}/sitemap.xml\n"
+    )
+
+
+def sitemap_entries(hostname: str) -> list[dict]:
+    brand = resolve_brand(hostname)
+    entries = []
+    paths = ["/", "/stories.html", *SEO_PATHS, "/blog"]
+    for path in paths:
+        entries.append({"path": path, "lang": "en", "loc": page_url(brand, path, "en")})
+        if brand["hindi"]:
+            entries.append({"path": path, "lang": "hi", "loc": page_url(brand, path, "hi")})
+    blog = BLOG_CONTENT[brand["key"]]
+    for post in blog["posts"]:
+        loc = f"{brand['origin']}/blog/{post['slug']}"
+        entries.append({"path": f"/blog/{post['slug']}", "lang": post["lang"], "loc": loc, "post": post})
+    return entries
 
 
 def render_sitemap(hostname: str) -> str:
     brand = resolve_brand(hostname)
-    urls = ["/", "/stories.html", *SEO_PATHS]
-    body = "\n".join(
-        f"  <url><loc>{brand['origin']}{path}</loc><changefreq>weekly</changefreq></url>"
-        for path in urls
-    )
+    chunks = []
+    for entry in sitemap_entries(hostname):
+        links = []
+        post = entry.get("post")
+        if post:
+            en_slug = post["slug"] if post["lang"] == "en" else post.get("altSlug")
+            hi_slug = post["slug"] if post["lang"] == "hi" else post.get("altSlug")
+            en_url = f"{brand['origin']}/blog/{en_slug}" if en_slug else entry["loc"]
+            links.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}" />')
+            if brand["hindi"] and hi_slug:
+                links.append(
+                    f'    <xhtml:link rel="alternate" hreflang="hi" href="{brand["origin"]}/blog/{hi_slug}" />'
+                )
+            links.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en_url}" />')
+        else:
+            links.append(
+                f'    <xhtml:link rel="alternate" hreflang="en" href="{page_url(brand, entry["path"], "en")}" />'
+            )
+            if brand["hindi"]:
+                links.append(
+                    f'    <xhtml:link rel="alternate" hreflang="hi" href="{page_url(brand, entry["path"], "hi")}" />'
+                )
+            links.append(
+                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(brand, entry["path"], "en")}" />'
+            )
+        chunks.append(
+            "  <url>\n"
+            f"    <loc>{entry['loc']}</loc>\n"
+            f"    <lastmod>{LASTMOD}</lastmod>\n"
+            "    <changefreq>weekly</changefreq>\n"
+            + "\n".join(links)
+            + "\n  </url>"
+        )
+    body = "\n".join(chunks)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         f"{body}\n</urlset>\n"
     )
+
+
+def render_indexnow_key() -> str:
+    return INDEXNOW_KEY + "\n"
+
+
+def public_urls(hostname: str) -> list[str]:
+    return [entry["loc"] for entry in sitemap_entries(hostname)]
 
 
 def render_llms(hostname: str) -> str:
@@ -344,10 +439,12 @@ def render_llms(hostname: str) -> str:
     )
 
 
-def _inject_common(html: str, brand: dict, copy: dict, canonical: str) -> str:
+def _inject_common(html: str, brand: dict, copy: dict, canonical: str, lang: str = "en", path: str = "/") -> str:
     import re
 
-    out = re.sub(r"<title>[\s\S]*?</title>", f"<title>{escape(copy['title'])}</title>", html, count=1, flags=re.I)
+    out = _set_html_lang(html, "hi" if brand["hindi"] and lang == "hi" else "en")
+    out = _optimize_font_loading(out)
+    out = re.sub(r"<title>[\s\S]*?</title>", f"<title>{escape(copy['title'])}</title>", out, count=1, flags=re.I)
     desc_tag = f'<meta name="description" content="{escape(copy["description"])}" />'
     if re.search(r'<meta\s+name=["\']description["\'][^>]*>', out, flags=re.I):
         out = re.sub(r'<meta\s+name=["\']description["\'][^>]*>', desc_tag, out, count=1, flags=re.I)
@@ -355,19 +452,25 @@ def _inject_common(html: str, brand: dict, copy: dict, canonical: str) -> str:
         out = out.replace("</head>", desc_tag + "\n</head>", 1)
     extras = f"""
   <link rel="canonical" href="{escape(canonical)}" />
+  {hreflang_links(brand, path)}
+  {verification_tag(brand)}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{escape(brand["name"])}" />
   <meta property="og:title" content="{escape(copy["title"])}" />
   <meta property="og:description" content="{escape(copy["description"])}" />
   <meta property="og:url" content="{escape(canonical)}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="{escape(og_image(brand))}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{escape(copy["title"])}" />
   <meta name="twitter:description" content="{escape(copy["description"])}" />
+  <meta name="twitter:image" content="{escape(og_image(brand))}" />
   <script type="application/ld+json">{_json_ld({
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "Organization", "name": brand["name"], "url": brand["origin"], "email": brand["email"]},
+            {"@type": "Organization", "name": brand["name"], "url": brand["origin"], "email": brand["email"],
+             "logo": og_image(brand)},
             {"@type": "WebPage", "url": canonical, "name": copy["title"], "description": copy["description"],
+             "inLanguage": "hi" if brand["hindi"] and lang == "hi" else "en",
              "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1"]}},
         ],
     })}</script>"""
@@ -388,20 +491,30 @@ def _fill_h1(html: str, h1: str) -> str:
 
 def inject_homepage_seo(html: str, hostname: str, lang: str = "en") -> str:
     brand = resolve_brand(hostname)
-    copy = _home_copy(brand, lang)
-    return _fill_h1(_inject_common(html, brand, copy, f"{brand['origin']}/"), copy["h1"])
+    use_lang = "hi" if brand["hindi"] and lang == "hi" else "en"
+    copy = _home_copy(brand, use_lang)
+    html = _fill_h1(_inject_common(html, brand, copy, page_url(brand, "/", use_lang), use_lang, "/"), copy["h1"])
+    return html.replace(
+        'src="/images/hero-cinema.jpg"',
+        'src="/images/real-listening.webp" width="1376" height="768" fetchpriority="high" decoding="async"',
+        1,
+    )
 
 
 def inject_stories_seo(html: str, hostname: str, lang: str = "en") -> str:
     brand = resolve_brand(hostname)
-    copy = _stories_copy(brand, lang)
-    return _fill_h1(_inject_common(html, brand, copy, f"{brand['origin']}/stories.html"), copy["h1"])
+    use_lang = "hi" if brand["hindi"] and lang == "hi" else "en"
+    copy = _stories_copy(brand, use_lang)
+    return _fill_h1(
+        _inject_common(html, brand, copy, page_url(brand, "/stories.html", use_lang), use_lang, "/stories.html"),
+        copy["h1"],
+    )
 
 
 def inject_simple_page_seo(html: str, hostname: str, path: str, title: str, description: str) -> str:
     brand = resolve_brand(hostname)
     copy = {"title": title, "description": description, "h1": title}
-    return _inject_common(html, brand, copy, f"{brand['origin']}{path}")
+    return _inject_common(html, brand, copy, f"{brand['origin']}{path}", "en", path)
 
 
 def lang_from_query(query: str) -> str:
@@ -413,3 +526,311 @@ def host_from_headers(headers) -> str:
     forwarded = (headers.get("X-Forwarded-Host") or "").split(",")[0].strip()
     host = forwarded or headers.get("Host", "kinlypal.com")
     return host.split(":")[0]
+
+
+def www_redirect_location(hostname: str, path_with_query: str) -> str | None:
+    host = (hostname or "").lower().split(":")[0]
+    if host.startswith("www.") and host[4:] in APEX_HOSTS:
+        suffix = path_with_query if path_with_query.startswith("/") else f"/{path_with_query}"
+        return f"https://{host[4:]}{suffix}"
+    return None
+
+
+def page_url(brand: dict, path: str, lang: str = "en") -> str:
+    origin = brand["origin"]
+    if path == "/":
+        base = f"{origin}/"
+    else:
+        base = f"{origin}{path}"
+    if brand["hindi"] and lang == "hi":
+        return f"{origin}/?lang=hi" if path == "/" else f"{base}?lang=hi"
+    return base
+
+
+def hreflang_links(brand: dict, path: str, en_url: str | None = None, hi_url: str | None = None) -> str:
+    english = en_url or page_url(brand, path, "en")
+    links = [f'<link rel="alternate" hreflang="en" href="{escape(english)}" />']
+    if brand["hindi"]:
+        hindi = hi_url or page_url(brand, path, "hi")
+        links.append(f'<link rel="alternate" hreflang="hi" href="{escape(hindi)}" />')
+    links.append(f'<link rel="alternate" hreflang="x-default" href="{escape(english)}" />')
+    return "\n  ".join(links)
+
+
+def font_links() -> str:
+    return (
+        '<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
+        '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
+        f'  <link rel="preload" as="style" href="{FONT_CSS}" />\n'
+        f'  <link href="{FONT_CSS}" rel="stylesheet" media="print" onload="this.media=\'all\'" />\n'
+        f'  <noscript><link href="{FONT_CSS}" rel="stylesheet" /></noscript>'
+    )
+
+
+def verification_tag(brand: dict) -> str:
+    token = GOOGLE_SITE_VERIFICATION[brand["key"]]
+    return f'<meta name="google-site-verification" content="{token}" />'
+
+
+def og_image(brand: dict) -> str:
+    name = "og-ekpal.png" if brand["key"] == "ekpal" else "og-kinlypal.png"
+    return f"{brand['origin']}/images/{name}"
+
+
+def _set_html_lang(html: str, lang: str) -> str:
+    import re
+
+    return re.sub(r"<html\b[^>]*>", f'<html lang="{lang}">', html, count=1, flags=re.I)
+
+
+def _optimize_font_loading(html: str) -> str:
+    import re
+
+    pattern = (
+        r'<link rel="preconnect" href="https://fonts.googleapis.com" />\s*'
+        r'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\s*'
+        r'<link href="https://fonts.googleapis.com/css2\?[^"]+" rel="stylesheet" />'
+    )
+    if re.search(pattern, html):
+        return re.sub(pattern, font_links(), html, count=1)
+    return html
+
+
+def _blog_pack(brand: dict) -> dict:
+    return BLOG_CONTENT[brand["key"]]
+
+
+def _blog_post(brand: dict, slug: str):
+    for post in _blog_pack(brand)["posts"]:
+        if post["slug"] == slug:
+            return post
+    return None
+
+
+def blog_redirect(pathname: str, hostname: str) -> str | None:
+    path = normalize_path(pathname)
+    brand = resolve_brand(hostname)
+    if brand["key"] == "kinlypal" and path == "/blog/arrange-companion-elderly-parent-delhi-ncr-hindi":
+        return KINLYPAL_HINDI_BLOG_REDIRECT
+    return None
+
+
+def _blog_shell(brand: dict, lang: str, copy: dict, canonical: str, hreflang: str, body: str, graph: dict) -> str:
+    locale = "hi_IN" if lang == "hi" else "en_US"
+    blog_label = "ब्लॉग" if lang == "hi" else "Blog"
+    book_label = "मुफ़्त कॉल बुक करें" if lang == "hi" else "Book a Free Call"
+    home_label = "होम" if lang == "hi" else "Home"
+    stories_label = "कहानियाँ" if lang == "hi" else "Stories"
+    buddy_label = "बडी सेवाएँ" if lang == "hi" else "Buddy Services"
+    toggle = ""
+    if brand["hindi"]:
+        en_href = canonical.split("?")[0].replace(brand["origin"], "") or "/"
+        if "/blog/" in canonical:
+            toggle = ""
+        else:
+            toggle = (
+                '<div class="sw">'
+                f'<a href="/blog" class="{"active" if lang == "en" else ""}">EN</a>'
+                f'<a href="/blog?lang=hi" class="{"active" if lang == "hi" else ""}">हिन्दी</a>'
+                "</div>"
+            )
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{escape(copy["title"])}</title>
+  <meta name="description" content="{escape(copy["description"])}" />
+  <link rel="canonical" href="{escape(canonical)}" />
+  {hreflang}
+  {verification_tag(brand)}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{escape(brand["name"])}" />
+  <meta property="og:title" content="{escape(copy["title"])}" />
+  <meta property="og:description" content="{escape(copy["description"])}" />
+  <meta property="og:url" content="{escape(canonical)}" />
+  <meta property="og:locale" content="{locale}" />
+  <meta property="og:image" content="{escape(og_image(brand))}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{escape(copy["title"])}" />
+  <meta name="twitter:description" content="{escape(copy["description"])}" />
+  <meta name="twitter:image" content="{escape(og_image(brand))}" />
+  <script type="application/ld+json">{_json_ld(graph)}</script>
+  {font_links()}
+  <style>{_shared_css()}</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <a href="/" class="brand">
+      <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#0047CC"/>
+        <path d="M18 39C21 28 28 22 39 22C34 29 33 36 37 45C29 45 22 43 18 39Z" fill="#FFF"/>
+        <circle cx="43" cy="21" r="7" fill="#FFB703"/>
+      </svg>
+      <span class="brand-word">{brand["word"]}</span>
+    </a>
+    <nav>
+      <a href="/">{home_label}</a>
+      <a href="/#buddy-services">{buddy_label}</a>
+      <a href="/stories.html">{stories_label}</a>
+      <a href="/blog" aria-current="page">{blog_label}</a>
+      <a href="/#book">{"कॉल बुक करें" if lang == "hi" else "Book Call"}</a>
+    </nav>
+    <div class="hdr-right">
+      {toggle}
+      <a href="/#book" class="btn-studio">{escape(book_label)}</a>
+    </div>
+  </div>
+</header>
+{body}
+<footer>
+  <div class="shell">
+    <div class="ft-links">{_buddy_nav(brand, lang, "")}<a href="/blog">{blog_label}</a></div>
+    <div class="ft-note">© 2026 {escape(brand["name"])} · {escape(PLEDGE)} · {escape(brand["email"])} · {escape(SEO_CONTENT["whatsapp"])}</div>
+  </div>
+</footer>
+</body>
+</html>"""
+
+
+def render_blog(pathname: str, hostname: str, lang: str = "en") -> str | None:
+    path = normalize_path(pathname)
+    if path != "/blog" and not path.startswith("/blog/"):
+        return None
+    brand = resolve_brand(hostname)
+    pack = _blog_pack(brand)
+    use_lang = "hi" if brand["hindi"] and lang == "hi" else "en"
+    if path == "/blog":
+        copy = pack["index"]["hi"] if use_lang == "hi" and "hi" in pack["index"] else pack["index"]["en"]
+        canonical = page_url(brand, "/blog", use_lang)
+        cards = []
+        for post in pack["posts"]:
+            if use_lang == "hi" and post["lang"] != "hi":
+                continue
+            if use_lang == "en" and post["lang"] != "en":
+                continue
+            alt = ""
+            if brand["hindi"] and post.get("altSlug"):
+                if post["lang"] == "en":
+                    alt = f'<a class="hi-link" lang="hi" hreflang="hi" href="/blog/{post["altSlug"]}">हिंदी में पढ़ें</a>'
+                else:
+                    alt = f'<a class="hi-link" lang="en" hreflang="en" href="/blog/{post["altSlug"]}">Read in English</a>'
+            cards.append(
+                '<article class="post-card" lang="{lang}"><div class="post-meta">{date} · {brand} · {lang_label}</div>'
+                '<h2><a href="/blog/{slug}">{h1}</a></h2><p>{desc}</p>'
+                '<div class="post-links"><a class="read-link" href="/blog/{slug}">{read}</a>{alt}</div></article>'.format(
+                    lang=post["lang"],
+                    date="December 29, 2026" if post["lang"] == "en" else "२९ दिसंबर २०२६",
+                    brand=brand["name"] if post["lang"] == "en" else "एकपाल",
+                    lang_label="English" if post["lang"] == "en" else "हिन्दी",
+                    slug=escape(post["slug"]),
+                    h1=escape(post["h1"]),
+                    desc=escape(post["description"]),
+                    read="Read article →" if post["lang"] == "en" else "लेख पढ़ें →",
+                    alt=alt,
+                )
+            )
+        body = (
+            f'<section class="banner"><div class="shell"><span class="kicker">{escape(copy["kicker"])}</span>'
+            f'<h1>{escape(copy["h1"])}</h1><p>{escape(copy["intro"])}</p>'
+            f'<div class="pledge">{escape(PLEDGE)}</div></div></section>'
+            f'<main><section class="section"><div class="shell"><div class="blog-wrap"><div class="post-list">{"".join(cards)}</div></div></div></section></main>'
+        )
+        graph = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "Organization", "name": brand["name"], "url": brand["origin"], "email": brand["email"], "logo": og_image(brand)},
+                {
+                    "@type": "Blog",
+                    "@id": f"{brand['origin']}/blog#blog",
+                    "url": canonical,
+                    "name": copy["title"],
+                    "description": copy["description"],
+                    "inLanguage": use_lang,
+                },
+            ],
+        }
+        return _blog_shell(brand, use_lang, copy, canonical, hreflang_links(brand, "/blog"), body, graph)
+
+    slug = path.split("/blog/", 1)[-1]
+    post = _blog_post(brand, slug)
+    if not post:
+        return None
+    post_lang = post["lang"] if brand["hindi"] else "en"
+    canonical = f"{brand['origin']}/blog/{post['slug']}"
+    en_url = canonical
+    hi_url = None
+    if post.get("altSlug"):
+        if post["lang"] == "en":
+            hi_url = f"{brand['origin']}/blog/{post['altSlug']}"
+        else:
+            en_url = f"{brand['origin']}/blog/{post['altSlug']}"
+            hi_url = canonical
+    toggle = ""
+    lang_option = ""
+    if brand["hindi"] and post.get("altSlug"):
+        if post["lang"] == "en":
+            toggle = (
+                '<div class="sw">'
+                f'<a href="/blog/{post["slug"]}" hreflang="en" class="active">EN</a>'
+                f'<a href="/blog/{post["altSlug"]}" hreflang="hi" lang="hi">हिन्दी</a>'
+                "</div>"
+            )
+            lang_option = f'<div><a class="lang-option" lang="hi" hreflang="hi" href="/blog/{post["altSlug"]}">हिंदी में पढ़ें</a></div>'
+        else:
+            toggle = (
+                '<div class="sw">'
+                f'<a href="/blog/{post["altSlug"]}" hreflang="en">EN</a>'
+                f'<a href="/blog/{post["slug"]}" hreflang="hi" lang="hi" class="active">हिन्दी</a>'
+                "</div>"
+            )
+            lang_option = f'<div><a class="lang-option" lang="en" hreflang="en" href="/blog/{post["altSlug"]}">Read in English</a></div>'
+    related = "".join(f'<a href="{escape(href)}">{escape(label)}</a>' for href, label in post["related"])
+    date_label = "December 29, 2026" if post_lang == "en" else "२९ दिसंबर २०२६"
+    body = (
+        f'<section class="banner"><div class="shell"><div class="crumb"><a href="/blog">← Blog</a></div>'
+        f'<span class="kicker">{escape(post["kicker"])}</span><h1>{escape(post["h1"])}</h1>'
+        f'<p>{date_label} · {escape(brand["name"] if post_lang == "en" else "एकपाल")}</p>'
+        f'<div class="pledge">{escape(PLEDGE)}</div>{lang_option}</div></section>'
+        f'<main><section class="section"><div class="shell"><div class="blog-wrap article">{post["html"]}</div></div></section>'
+        f'<section class="section" style="background:var(--gallery);"><div class="shell"><h2 style="text-align:center;">'
+        f'{"Related services" if post_lang == "en" else "संबंधित सेवाएँ"}</h2><div class="buddy-links">{related}</div></div></section></main>'
+    )
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": f"{canonical}#article",
+                "headline": post["h1"],
+                "description": post["description"],
+                "image": [og_image(brand)],
+                "datePublished": post["datePublished"],
+                "dateModified": post["dateModified"],
+                "inLanguage": post_lang,
+                "keywords": post["keywords"],
+                "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+                "author": {"@type": "Organization", "name": brand["name"], "url": brand["origin"]},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": brand["name"],
+                    "url": brand["origin"],
+                    "logo": {"@type": "ImageObject", "url": og_image(brand)},
+                },
+            }
+        ],
+    }
+    html = _blog_shell(
+        brand,
+        post_lang,
+        post,
+        canonical,
+        hreflang_links(brand, path, en_url=en_url, hi_url=hi_url),
+        body,
+        graph,
+    )
+    if toggle:
+        html = html.replace('<div class="hdr-right">', f'<div class="hdr-right">{toggle}', 1)
+    return html
+

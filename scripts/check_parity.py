@@ -253,7 +253,7 @@ def run_checks(base: str) -> list[str]:
                         hi_raw,
                         hi_pack["title"],
                         hi_pack["h1"],
-                        f"{origin}{route}",
+                        f"{origin}{route}?lang=hi",
                     )
         if titles.get("/coffee-buddy") == spec["home_title"]:
             fail(errors, f"{host}/coffee-buddy reused the homepage title")
@@ -269,11 +269,26 @@ def run_checks(base: str) -> list[str]:
         robots = raw.decode("utf-8", "replace")
         if status != 200 or f"Sitemap: {origin}/sitemap.xml" not in robots:
             fail(errors, f"{host}/robots.txt unexpected: {status} {robots[:120]!r}")
+        if "Disallow: /admin" not in robots:
+            fail(errors, f"{host}/robots.txt missing admin disallow")
 
         status, _, raw, _ = fetch(base, "/sitemap.xml", host)
         sitemap = raw.decode("utf-8", "replace")
         if status != 200 or f"{origin}/coffee-buddy" not in sitemap or f"{origin}/stories.html" not in sitemap:
             fail(errors, f"{host}/sitemap.xml missing branded URLs")
+        if f"{origin}/blog" not in sitemap:
+            fail(errors, f"{host}/sitemap.xml missing blog")
+        if spec["hindi"] and f"{origin}/coffee-buddy?lang=hi" not in sitemap:
+            fail(errors, f"{host}/sitemap.xml missing Hindi URLs")
+
+        status, headers, _, _ = fetch(base, "/", "www." + host)
+        location = headers.get("Location") or headers.get("location") or ""
+        if status != 301 or location != f"{origin}/":
+            fail(errors, f"www.{host}/ expected 301 to {origin}/, got {status} {location}")
+
+        status, _, raw, _ = fetch(base, "/fab074c290f50798a742824f8d1f93ab.txt", host)
+        if status != 200 or b"fab074c290f50798a742824f8d1f93ab" not in raw:
+            fail(errors, f"{host} IndexNow key file missing")
 
         status, _, raw, _ = fetch(base, "/llms.txt", host)
         llms = raw.decode("utf-8", "replace")

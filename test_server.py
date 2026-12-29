@@ -190,6 +190,10 @@ class ServerTests(unittest.TestCase):
                 self.assertIn('"@type": "Service"', html)
                 self.assertIn('"@type": "FAQPage"', html)
                 self.assertIn(f'rel="canonical" href="https://{host}{route}"', html)
+                self.assertIn('hreflang="en"', html)
+                self.assertIn('hreflang="x-default"', html)
+                if host == "ekpal.in":
+                    self.assertIn('hreflang="hi"', html)
                 self.assertNotIn("Real Human Companionship", html)
                 self.assertIn("SpeakableSpecification", html)
                 self.assertIn(brand, html)
@@ -206,12 +210,24 @@ class ServerTests(unittest.TestCase):
             status, robots = dispatch_request("GET", "/robots.txt", headers={"Host": host})
             self.assertEqual(status, 200)
             self.assertIn(f"Sitemap: https://{host}/sitemap.xml", robots)
+            self.assertIn("Disallow: /admin", robots)
 
             status, sitemap = dispatch_request("GET", "/sitemap.xml", headers={"Host": host})
             self.assertEqual(status, 200)
             self.assertIn(f"https://{host}/stories.html", sitemap)
+            self.assertIn(f"https://{host}/blog", sitemap)
             for route in routes:
                 self.assertIn(f"https://{host}{route}", sitemap)
+            if host == "ekpal.in":
+                self.assertIn("https://ekpal.in/?lang=hi", sitemap)
+                self.assertIn("https://ekpal.in/blog/delhi-ncr-coffee-buddy-hindi", sitemap)
+                self.assertIn('hreflang="hi"', sitemap)
+            else:
+                self.assertIn(
+                    "https://kinlypal.com/blog/arrange-companion-for-elderly-parent-delhi-ncr-while-living-abroad",
+                    sitemap,
+                )
+                self.assertNotRegex(sitemap, r"[\u0900-\u097F]")
 
             status, llms = dispatch_request("GET", "/llms.txt", headers={"Host": host})
             self.assertEqual(status, 200)
@@ -253,10 +269,42 @@ class ServerTests(unittest.TestCase):
         status, hi_html = dispatch_request("GET", "/full-day-buddy?lang=hi", headers={"Host": "ekpal.in"})
         self.assertEqual(status, 200)
         self.assertIn("फुल-डे साथी", hi_html)
+        self.assertIn('rel="canonical" href="https://ekpal.in/full-day-buddy?lang=hi"', hi_html)
+        self.assertIn('hreflang="hi"', hi_html)
+        self.assertIn('lang="hi"', hi_html)
+
+        status, hi_home = dispatch_request("GET", "/?lang=hi", headers={"Host": "ekpal.in"})
+        self.assertEqual(status, 200)
+        self.assertIn("एकपाल · पूर्णतः नॉन-इंटिमेट मानवीय संगति", hi_home)
+        self.assertIn('rel="canonical" href="https://ekpal.in/?lang=hi"', hi_home)
 
         status, kin_hi = dispatch_request("GET", "/full-day-buddy?lang=hi", headers={"Host": "kinlypal.com"})
         self.assertEqual(status, 200)
         self.assertNotRegex(kin_hi, r"[\u0900-\u097F]")
+
+        status, blog = dispatch_request("GET", "/blog", headers={"Host": "ekpal.in"})
+        self.assertEqual(status, 200)
+        self.assertIn("<h1>EkPal Blog</h1>", blog)
+        status, hi_blog = dispatch_request("GET", "/blog/delhi-ncr-coffee-buddy-hindi", headers={"Host": "ekpal.in"})
+        self.assertEqual(status, 200)
+        self.assertIn("कॉफ़ी साथी कैसे बुक करें", hi_blog)
+        self.assertIn('hreflang="en"', hi_blog)
+
+        status, key_body = dispatch_request(
+            "GET", "/fab074c290f50798a742824f8d1f93ab.txt", headers={"Host": "ekpal.in"}
+        )
+        self.assertEqual(status, 200)
+        self.assertIn("fab074c290f50798a742824f8d1f93ab", key_body)
+
+        status, _ = dispatch_request("GET", "/", headers={"Host": "www.ekpal.in"})
+        self.assertEqual(status, 301)
+        status, _ = dispatch_request("GET", "/coffee-buddy?lang=hi", headers={"Host": "www.kinlypal.com"})
+        self.assertEqual(status, 301)
+
+        status, _ = dispatch_request("HEAD", "/", headers={"Host": "ekpal.in"})
+        self.assertEqual(status, 200)
+        status, _ = dispatch_request("HEAD", "/sitemap.xml", headers={"Host": "kinlypal.com"})
+        self.assertEqual(status, 200)
 
 
 if __name__ == "__main__":

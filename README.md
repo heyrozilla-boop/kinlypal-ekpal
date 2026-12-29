@@ -30,6 +30,7 @@ curl -sI -H "Host: kinlypal.com" http://127.0.0.1:8000/coffee-buddy
 ```bash
 python3 -m unittest test_server.py
 python3 scripts/check_parity.py
+python3 scripts/submit_indexnow.py --dry-run
 ```
 
 `scripts/check_parity.py` starts `server.py` locally, sends `Host: ekpal.in` and `Host: kinlypal.com`, and asserts status, title, H1, canonical, pledge wording, crawl files, redirects, and booking API.
@@ -45,6 +46,8 @@ The Python server handles:
 - `/vacation-buddy` → `/tour-and-vacation-buddy` 301
 - `/stories` alias used on the live sites
 - per-brand `/robots.txt`, `/sitemap.xml`, `/llms.txt`
+- `www` → apex `301` redirects, including when nginx is not in front
+- IndexNow key file and `scripts/submit_indexnow.py`
 - booking, newsletter, and admin APIs
 
 ### 1. Copy the app
@@ -106,4 +109,7 @@ Until certificates exist, comment out the `listen 443` server blocks or obtain c
 curl -sI -H "Host: ekpal.in" http://127.0.0.1:8000/coffee-buddy
 curl -s  -H "Host: kinlypal.com" http://127.0.0.1:8000/ | grep -i "<title>"
 python3 /var/www/kinlypal-ekpal/scripts/check_parity.py --base http://127.0.0.1:8000
+python3 /var/www/kinlypal-ekpal/scripts/submit_indexnow.py
 ```
+
+After each production deploy, submit the current sitemap URLs to IndexNow with the command above. The key file is served at `https://ekpal.in/fab074c290f50798a742824f8d1f93ab.txt` and `https://kinlypal.com/fab074c290f50798a742824f8d1f93ab.txt`.
