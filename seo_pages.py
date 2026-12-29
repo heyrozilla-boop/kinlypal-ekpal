@@ -398,10 +398,18 @@ def inject_stories_seo(html: str, hostname: str, lang: str = "en") -> str:
     return _fill_h1(_inject_common(html, brand, copy, f"{brand['origin']}/stories.html"), copy["h1"])
 
 
+def inject_simple_page_seo(html: str, hostname: str, path: str, title: str, description: str) -> str:
+    brand = resolve_brand(hostname)
+    copy = {"title": title, "description": description, "h1": title}
+    return _inject_common(html, brand, copy, f"{brand['origin']}{path}")
+
+
 def lang_from_query(query: str) -> str:
     values = parse_qs(query or "").get("lang", ["en"])
     return "hi" if values and values[0] == "hi" else "en"
 
 
 def host_from_headers(headers) -> str:
-    return headers.get("Host", "kinlypal.com")
+    forwarded = (headers.get("X-Forwarded-Host") or "").split(",")[0].strip()
+    host = forwarded or headers.get("Host", "kinlypal.com")
+    return host.split(":")[0]

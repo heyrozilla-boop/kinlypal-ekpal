@@ -1,0 +1,20 @@
+[Unit]
+Description=EkPal.in and KinlyPal.com site server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/kinlypal-ekpal
+Environment=HOST=127.0.0.1
+Environment=PORT=8000
+Environment=ADMIN_PIN=1234
+ExecStart=/usr/bin/python3 /var/www/kinlypal-ekpal/server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
