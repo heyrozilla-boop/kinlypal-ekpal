@@ -4,6 +4,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
+import gzip
 import hashlib
 import json
 import mimetypes
@@ -13,6 +14,9 @@ import sqlite3
 import time
 
 import seo_pages
+
+mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("application/javascript", ".js")
 
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = (BASE_DIR / "public").resolve()
@@ -510,17 +514,47 @@ def verify_admin_token(token: str) -> bool:
 class PlatformHandler(BaseHTTPRequestHandler):
     """HTTP handler serving static frontend assets and JSON CMS/booking APIs."""
 
+    head_only = False
+
     def log_message(self, format: str, *args) -> None:
         return
 
+    def _maybe_gzip(self, data: bytes, content_type: str) -> tuple[bytes, str | None]:
+        accept = self.headers.get("Accept-Encoding", "")
+        compressible = any(
+            token in content_type
+            for token in ("text/", "json", "javascript", "xml", "svg")
+        )
+        if compressible and "gzip" in accept and len(data) > 512:
+            return gzip.compress(data, compresslevel=6), "gzip"
+        return data, None
+
+    def send_bytes(
+        self,
+        status: int,
+        data: bytes,
+        content_type: str,
+        cache_control: str = "no-store",
+        extra_headers: dict | None = None,
+    ) -> None:
+        payload, encoding = self._maybe_gzip(data, content_type)
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", cache_control)
+        if encoding:
+            self.send_header("Content-Encoding", encoding)
+            self.send_header("Vary", "Accept-Encoding")
+        if extra_headers:
+            for key, value in extra_headers.items():
+                self.send_header(key, value)
+        self.end_headers()
+        if not self.head_only:
+            self.wfile.write(payload)
+
     def send_json(self, status: int, body: dict) -> None:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(data)
+        self.send_bytes(status, data, "application/json; charset=utf-8", "no-store")
 
     def read_json_body(self) -> dict:
         length = int(self.headers.get("Content-Length", "0"))
@@ -536,14 +570,21 @@ class PlatformHandler(BaseHTTPRequestHandler):
             return False
         return True
 
-    def send_text(self, status: int, body: str, content_type: str) -> None:
-        data = body.encode("utf-8")
+    def send_text(self, status: int, body: str, content_type: str, cache_control: str = "no-store") -> None:
+        self.send_bytes(status, body.encode("utf-8"), content_type, cache_control)
+
+    def send_redirect(self, location: str, status: int = HTTPStatus.MOVED_PERMANENTLY) -> None:
         self.send_response(status)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
         self.end_headers()
-        self.wfile.write(data)
+
+    def do_HEAD(self) -> None:
+        self.head_only = True
+        try:
+            self.do_GET()
+        finally:
+            self.head_only = False
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
@@ -552,10 +593,18 @@ class PlatformHandler(BaseHTTPRequestHandler):
         lang = seo_pages.lang_from_query(parsed.query)
         clean_path = seo_pages.normalize_path(path)
 
+        www_target = seo_pages.www_redirect_location(host, self.path)
+        if www_target:
+            self.send_redirect(www_target)
+            return
+
         if clean_path == "/vacation-buddy":
-            self.send_response(HTTPStatus.MOVED_PERMANENTLY)
-            self.send_header("Location", "/tour-and-vacation-buddy")
-            self.end_headers()
+            self.send_redirect("/tour-and-vacation-buddy")
+            return
+
+        blog_target = seo_pages.blog_redirect(clean_path, host)
+        if blog_target:
+            self.send_redirect(blog_target)
             return
 
         if clean_path == "/stories":
@@ -571,10 +620,21 @@ class PlatformHandler(BaseHTTPRequestHandler):
         if clean_path == "/llms.txt":
             self.send_text(HTTPStatus.OK, seo_pages.render_llms(host), "text/plain; charset=utf-8")
             return
+        if clean_path == f"/{seo_pages.INDEXNOW_KEY}.txt":
+            self.send_text(HTTPStatus.OK, seo_pages.render_indexnow_key(), "text/plain; charset=utf-8")
+            return
 
         seo_html = seo_pages.render_seo_page(clean_path, host, lang)
         if seo_html:
             self.send_text(HTTPStatus.OK, seo_html, "text/html; charset=utf-8")
+            return
+
+        blog_html = seo_pages.render_blog(clean_path, host, lang)
+        if blog_html:
+            self.send_text(HTTPStatus.OK, blog_html, "text/html; charset=utf-8")
+            return
+        if clean_path == "/blog" or clean_path.startswith("/blog/"):
+            self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
             return
 
         if path == "/api/health":
@@ -839,6 +899,11 @@ class PlatformHandler(BaseHTTPRequestHandler):
         if PUBLIC_DIR not in target.parents and target != PUBLIC_DIR:
             self.send_error(HTTPStatus.FORBIDDEN, "Forbidden")
             return
+        accept = self.headers.get("Accept", "")
+        if target.suffix.lower() in {".jpg", ".jpeg", ".png"} and "image/webp" in accept:
+            webp_target = target.with_suffix(".webp")
+            if webp_target.is_file():
+                target = webp_target
         if not target.is_file():
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
             return
@@ -875,11 +940,13 @@ class PlatformHandler(BaseHTTPRequestHandler):
             )
             data = html.encode("utf-8")
             content_type = "text/html"
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", f"{content_type or 'application/octet-stream'}; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+        cache_control = "no-store"
+        if clean.startswith("images/") or clean.endswith((".js", ".css", ".png", ".jpg", ".webp", ".svg", ".ico")):
+            cache_control = "public, max-age=604800"
+        guessed = content_type or "application/octet-stream"
+        if guessed.startswith("text/") or guessed in {"application/javascript", "application/json", "image/svg+xml"}:
+            guessed = f"{guessed}; charset=utf-8"
+        self.send_bytes(HTTPStatus.OK, data, guessed, cache_control)
 
 
 def run() -> None:

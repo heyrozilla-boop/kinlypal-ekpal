@@ -6,7 +6,9 @@
 <title>Stories &amp; Community Feedback · KinlyPal &amp; EkPal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <style>
   :root {
     --white: #ffffff; --gallery: #f7f8fc; --ink: #111827; --muted: #5a6578;
@@ -85,6 +87,7 @@
       <a href="/#stories" id="nav-svc">Services</a>
       <a href="/#buddy-services" id="nav-buddy">Buddy Services</a>
       <a href="/#plans" id="nav-plans">Plans</a>
+      <a href="/blog" id="nav-blog">Blog</a>
       <a href="#share-review" id="nav-rev">Write a Review</a>
     </nav>
     <div class="hdr-right">
@@ -175,52 +178,52 @@
 
 <script>
 const STORIES = [
-  { reg: "in", img: "/images/real-listening.jpg", catEn: "Non-Intimate Meet · Singles", catHi: "नॉन-इंटिमेट मीटिंग · सिंगल्स", locEn: "Sector 62, Noida", locHi: "सेक्टर 62, नोएडा", comp: "Amit Pandey",
+  { reg: "in", img: "/images/real-listening.webp", catEn: "Non-Intimate Meet · Singles", catHi: "नॉन-इंटिमेट मीटिंग · सिंगल्स", locEn: "Sector 62, Noida", locHi: "सेक्टर 62, नोएडा", comp: "Amit Pandey",
     hEn: "A Calm Cafe Afternoon When Work Burnout Hit Hard", hHi: "काम के तनाव और अकेलेपन के बीच नोएडा में एक सुकून भरी शाम",
     pEn: "Scenario Journey (Rohan, IT Lead, Noida): After relocating alone to Noida, weekends felt heavy and isolating. Meeting Amit at a quiet cafe for a strictly non-intimate, judgment-free afternoon conversation and walk gave a genuine human anchor without clinical labels.",
     pHi: "सेवा अनुभव (रोहन, आईटी प्रोफेशनल, नोएडा): अकेले नए फ्लैट में शिफ्ट होने के बाद वीकेंड बहुत भारी लगते थे। अमित से कैफ़े में एक पूर्णतः शालीन व नॉन-इंटिमेट मीटिंग में मिलना, चाय पर खुलकर बात करना और शाम की सैर ने बिना किसी झिझक के मन हल्का कर दिया।" },
-  { reg: "in", img: "/images/real-hospital.jpg", catEn: "Hospital OPD Escort", catHi: "अस्पताल ओपीडी साथ", locEn: "Sarita Vihar / South Delhi", locHi: "सरिता विहार / साउथ दिल्ली", comp: "Amit Pandey",
+  { reg: "in", img: "/images/real-hospital.webp", catEn: "Hospital OPD Escort", catHi: "अस्पताल ओपीडी साथ", locEn: "Sarita Vihar / South Delhi", locHi: "सरिता विहार / साउथ दिल्ली", comp: "Amit Pandey",
     hEn: "Standing Beside a 71-Year-Old Father Through Full Cardiology OPD", hHi: "71 वर्षीय पिताजी के पूरे कार्डियोलॉजी चेकअप में बेटे जैसा साथ",
     pEn: "Scenario Journey (Booked by Neha from London for her father in South Delhi): Amit arrived 15 minutes early, organized all diagnostic files, stayed calmly beside Uncle through echo & OPD queues, and sent live WhatsApp updates at every step until dropping him safely home.",
     pHi: "सेवा अनुभव (लंदन से नेहा द्वारा साउथ दिल्ली में पिताजी के लिए बुक): अमित समय से पहले घर पहुँचे, सारी मेडिकल फ़ाइलें संभालीं, ओपीडी और जाँच की लाइन में पूरे धैर्य से अंकल के साथ रहे और सुरक्षित घर पहुँचाने तक व्हाट्सऐप पर लाइव अपडेट देते रहे।" },
-  { reg: "in", img: "/images/real-temple.jpg", catEn: "Chardham & Pilgrimage Buddy", catHi: "चारधाम व धार्मिक यात्रा साथी", locEn: "Dwarka → Haridwar & Kedarnath", locHi: "द्वारका → हरिद्वार व केदारनाथ", comp: "Amit Pandey",
+  { reg: "in", img: "/images/real-temple.webp", catEn: "Chardham & Pilgrimage Buddy", catHi: "चारधाम व धार्मिक यात्रा साथी", locEn: "Dwarka → Haridwar & Kedarnath", locHi: "द्वारका → हरिद्वार व केदारनाथ", comp: "Amit Pandey",
     hEn: "Custom Spiritual Tour Companion for a Senior Couple", hHi: "वरिष्ठ दम्पति के लिए हरिद्वार-केदारनाथ धार्मिक यात्रा साथी",
     pEn: "Scenario Journey (sharma Couple, Dwarka): Wanted to complete their spiritual yatra at a gentle, unhurried pace. Having Amit along as a dedicated tour companion handled hotel coordination, darshan timings, warm water, and luggage so the couple could focus purely on devotion.",
     pHi: "सेवा अनुभव (शर्मा दम्पति, द्वारका): बुजुर्ग दम्पति अपनी गति से शांत तीर्थ यात्रा करना चाहते थे। कस्टम टूर कंपेनियन के रूप में अमित ने होटल, दर्शन समय, सामान और हर छोटी सुविधा संभाली—जिससे पूरी यात्रा निर्विघ्न और आनंदमय रही।" },
-  { reg: "in", img: "/images/real-shopping.jpg", catEn: "Wedding & Festive Shopping", catHi: "शादी व त्योहार शॉपिंग साथी", locEn: "South Ex & Chandni Chowk, Delhi", locHi: "साउथ एक्स व चाँदनी चौक, दिल्ली", comp: "Meera Kapoor",
+  { reg: "in", img: "/images/real-shopping.webp", catEn: "Wedding & Festive Shopping", catHi: "शादी व त्योहार शॉपिंग साथी", locEn: "South Ex & Chandni Chowk, Delhi", locHi: "साउथ एक्स व चाँदनी चौक, दिल्ली", comp: "Meera Kapoor",
     hEn: "Full-Day 8-Hour Wedding Market Companion Without the Chaos", hHi: "चाँदनी चौक और साउथ एक्स में 8 घंटे की तनाव-मुक्त शादी शॉपिंग",
     pEn: "Scenario Journey (anya, Gurugram): Shopping solo across crowded Delhi bridal lanes felt overwhelming. Booking the 8–10 hour Full-Day Companion Pass paired her with Meera & Amit's local route planning—honest color feedback, bag handling, and safe door-to-door comfort.",
     pHi: "सेवा अनुभव (अनन्या, गुरुग्राम): भीड़ भरे बाज़ारों में अकेले शादी की शॉपिंग करना कठिन था। 8–10 घंटे के फुल-डे प्लान में मीरा के साथ रंग चुनने की ईमानदार सलाह, बैग संभालने की मदद और पूरे दिन दोस्त जैसा सुरक्षित साथ मिला।" },
-  { reg: "in", img: "/images/real-city.jpg", catEn: "Couple & Single City Buddy", catHi: "कपल व सिंगल टूर/इवेंट साथी", locEn: "DLF Phase 4, Gurugram", locHi: "डीएलएफ फेज़ 4, गुरुग्राम", comp: "Amit Pandey",
+  { reg: "in", img: "/images/real-city.webp", catEn: "Couple & Single City Buddy", catHi: "कपल व सिंगल टूर/इवेंट साथी", locEn: "DLF Phase 4, Gurugram", locHi: "डीएलएफ फेज़ 4, गुरुग्राम", comp: "Amit Pandey",
     hEn: "A Respectful Platonic Plus-One & Delhi Heritage Day Companion", hHi: "नए शहर में शालीन इवेंट प्लस-वन और दिल्ली भ्रमण साथी",
     pEn: "Scenario Journey (kabir, Relocated Consultant, Gurugram): New to NCR and wanted intelligent, strictly platonic company to explore Lodhi Art District, cafes, and an evening cultural gathering. Amit made the city feel welcoming from week one.",
     pHi: "सेवा अनुभव (कबीर, गुरुग्राम): नए शहर में शिफ्ट होने के बाद सप्ताहांत पर शहर घूमने और एक सांस्कृतिक संध्या में साथ जाने के लिए शालीन साथी चाहिए था। अमित के साथ पहले ही हफ्ते दिल्ली-एनसीआर अपना लगने लगा।" },
-  { reg: "in", img: "/images/photo-elder-home.jpg", catEn: "Senior Walks & Tech Help", catHi: "बुजुर्ग सैर, चाय व फ़ोन मदद", locEn: "Indirapuram, Ghaziabad", locHi: "इंदिरापुरम, गाज़ियाबाद", comp: "Meera Kapoor & Amit",
+  { reg: "in", img: "/images/photo-elder-home.webp", catEn: "Senior Walks & Tech Help", catHi: "बुजुर्ग सैर, चाय व फ़ोन मदद", locEn: "Indirapuram, Ghaziabad", locHi: "इंदिरापुरम, गाज़ियाबाद", comp: "Meera Kapoor & Amit",
     hEn: "Twice-Weekly Evening Walks, Chai & Fraud-Safe UPI Coaching", hHi: "सप्ताह में दो बार शाम की सैर, चाय और सुरक्षित स्मार्टफ़ोन मदद",
     pEn: "Scenario Journey (Mrs. Verma, 68, Indirapuram): With children settled in Bengaluru, afternoons were too quiet. Regular fixed visits brought joyful park walks, fraud-safe WhatsApp/UPI lessons, and warm conversation she looks forward to every Tuesday and Friday.",
     pHi: "सेवा अनुभव (श्रीमती वर्मा, 68, इंदिरापुरम): बच्चे बाहर होने से घर सूना रहता था। नियमित साप्ताहिक विज़िट से पार्क की सैर, सुरक्षित UPI व वीडियो कॉल सीखना और आत्मीय बातचीत ने उनकी दिनचर्या में फिर से रौनक ला दी।" },
 
-  { reg: "gl", img: "/images/real-listening.jpg", catEn: "Virtual Listening · UK", catHi: "वर्चुअल संवाद · यूके", locEn: "London, United Kingdom", locHi: "लंदन, यूके", comp: "Amit Pandey",
+  { reg: "gl", img: "/images/real-listening.webp", catEn: "Virtual Listening · UK", catHi: "वर्चुअल संवाद · यूके", locEn: "London, United Kingdom", locHi: "लंदन, यूके", comp: "Amit Pandey",
     hEn: "Late-Evening GMT Virtual Check-Ins During a Tough Winter Abroad", hHi: "लंदन की लंबी सर्दियों में शाम का सुकून भरा वर्चुअल संवाद",
     pEn: "Scenario Journey (siddharth, Finance Analyst, London): Living solo abroad meant nobody to speak Hindi/English openly with after 9 PM GMT. Weekly 45-minute virtual sessions with Amit provided steady, non-clinical human warmth.",
     pHi: "सेवा अनुभव (सिद्धार्थ, लंदन): विदेश में अकेले रहते हुए काम के बाद अपनी भाषा में मन की बात कहने वाला कोई नहीं था। अमित के साथ साप्ताहिक 45-मिनट वर्चुअल सेशन ने बिना किसी क्लिनिकल लेबल के सच्चा मानवीय संबल दिया।" },
-  { reg: "gl", img: "/images/photo-elder-home.jpg", catEn: "NRI Family Care · USA", catHi: "NRI परिवार समन्वय · यूएसए", locEn: "New Jersey, USA → Noida", locHi: "न्यू जर्सी, यूएसए → नोएडा", comp: "Amit Pandey",
+  { reg: "gl", img: "/images/photo-elder-home.webp", catEn: "NRI Family Care · USA", catHi: "NRI परिवार समन्वय · यूएसए", locEn: "New Jersey, USA → Noida", locHi: "न्यू जर्सी, यूएसए → नोएडा", comp: "Amit Pandey",
     hEn: "Seamless Global Virtual Updates Paired With Parent Check-Ins", hHi: "अमेरिका से नोएडा में माता-पिता की देखभाल और नियमित संवाद",
     pEn: "Scenario Journey (Vikram & Pooja, New Jersey): Subscribed to a bespoke monthly plan combining EST weekend family coordination calls with Amit and loving check-ins for aging parents back in Noida.",
     pHi: "सेवा अनुभव (विक्रम व पूजा, न्यू जर्सी): अमेरिका के टाइम ज़ोन के अनुसार अमित के साथ समन्वय कॉल और नोएडा में माता-पिता के नियमित हाल-चाल से पूरे परिवार को मानसिक शांति मिली।" },
-  { reg: "gl", img: "/images/hero-cinema.jpg", catEn: "Expat Loneliness · Canada", catHi: "प्रवासी संवाद · कनाडा", locEn: "Toronto, Canada", locHi: "टोरंटो, कनाडा", comp: "Meera Kapoor",
+  { reg: "gl", img: "/images/hero-cinema.webp", catEn: "Expat Loneliness · Canada", catHi: "प्रवासी संवाद · कनाडा", locEn: "Toronto, Canada", locHi: "टोरंटो, कनाडा", comp: "Meera Kapoor",
     hEn: "One Fixed Familiar Voice Every Sunday Morning EST", hHi: "टोरंटो में हर रविवार सुबह एक परिचित और आत्मीय आवाज़",
     pEn: "Scenario Journey (Aarti, Graduate Researcher, Toronto): Instead of random listening apps where you repeat your life story to strangers, having one fixed KinlyPal companion every Sunday built real continuity and calm.",
     pHi: "सेवा अनुभव (आरती, टोरंटो): हर बार किसी अनजान ऐप पर नई शुरुआत करने के बजाय, हर रविवार एक ही स्थायी साथी से बात करने से अपनापन और मानसिक सुकून मिला।" },
-  { reg: "gl", img: "/images/real-city.jpg", catEn: "India Trip Planning · Australia", catHi: "भारत यात्रा साथी · ऑस्ट्रेलिया", locEn: "Melbourne, Australia", locHi: "मेलबर्न, ऑस्ट्रेलिया", comp: "Amit Pandey",
+  { reg: "gl", img: "/images/real-city.webp", catEn: "India Trip Planning · Australia", catHi: "भारत यात्रा साथी · ऑस्ट्रेलिया", locEn: "Melbourne, Australia", locHi: "मेलबर्न, ऑस्ट्रेलिया", comp: "Amit Pandey",
     hEn: "Pre-Planned Custom India & Rajasthan Tour Buddy for Visiting Couple", hHi: "ऑस्ट्रेलिया से भारत आए कपल के लिए कस्टम टूर बडी",
     pEn: "Scenario Journey (Raghav & Claire, Melbourne): Started with two virtual planning calls on KinlyPal, then booked Amit's custom India Tour Companion package for a smooth, scam-free Delhi-Agra-Rishikesh cultural journey.",
     pHi: "सेवा अनुभव (राघव व क्लेयर, मेलबर्न): पहले KinlyPal पर वर्चुअल कॉल से योजना बनाई और भारत आने पर दिल्ली-ऋषिकेश यात्रा के लिए कस्टम टूर बडी सेवा ली—पूरी यात्रा सुरक्षित और यादगार रही।" },
-  { reg: "gl", img: "/images/real-hospital.jpg", catEn: "Founder Desk · UAE", catHi: "सीनियर चेक-इन · दुबई", locEn: "Dubai, UAE", locHi: "दुबई, यूएई", comp: "Amit Pandey",
+  { reg: "gl", img: "/images/real-hospital.webp", catEn: "Founder Desk · UAE", catHi: "सीनियर चेक-इन · दुबई", locEn: "Dubai, UAE", locHi: "दुबई, यूएई", comp: "Amit Pandey",
     hEn: "Confidential Stress-Relief Conversations for a Busy Founder", hHi: "व्यस्त उद्यमी के लिए गोपनीय और बिना जजमेंट संवाद",
     pEn: "Scenario Journey (kunal, Entrepreneur, Dubai): High-pressure workdays left zero space to vent safely. Strict confidentiality and calm, non-intimate virtual listening sessions helped clear mental clutter.",
     pHi: "सेवा अनुभव (कुणाल, दुबई): काम के भारी दबाव के बीच बिना किसी जजमेंट के शांत बातचीत के लिए KinlyPal का फिक्स्ड वर्चुअल प्लान बेहद कारगर साबित हुआ।" },
-  { reg: "gl", img: "/images/real-temple.jpg", catEn: "Spiritual Virtual + Yatra · Singapore", catHi: "तीर्थ योजना · सिंगापुर", locEn: "Singapore", locHi: "सिंगापुर", comp: "Amit Pandey & Meera",
+  { reg: "gl", img: "/images/real-temple.webp", catEn: "Spiritual Virtual + Yatra · Singapore", catHi: "तीर्थ योजना · सिंगापुर", locEn: "Singapore", locHi: "सिंगापुर", comp: "Amit Pandey & Meera",
     hEn: "Organizing Parents' Kashi & Ayodhya Darshan From Overseas", hHi: "सिंगापुर में रहते हुए माता-पिता के काशी-अयोध्या दर्शन का प्रबंध",
     pEn: "Scenario Journey (Divya, Singapore): Coordinated every detail via KinlyPal virtual calls while Amit accompanied her parents in person from Delhi with live photo and WhatsApp check-ins.",
     pHi: "सेवा अनुभव (दिव्या, सिंगापुर): विदेश में रहते हुए वर्चुअल कॉल से पूरी योजना बनी और अमित ने दिल्ली से माता-पिता के साथ जाकर सुरक्षित दर्शन कराए।" }
@@ -353,7 +356,7 @@ function renderStories() {
   const rows = STORIES.filter((s) => filter === "all" || s.reg === filter);
   document.getElementById("stories-grid").innerHTML = rows.map((s) => `
     <article class="st-card">
-      <img src="${s.img}" alt="" />
+      <img src="${s.img}" alt="" width="1376" height="768" loading="lazy" decoding="async" />
       <div class="st-body">
         <div class="st-meta">
           <span class="st-cat">${lang === "hi" ? s.catHi : s.catEn}</span>
@@ -374,7 +377,7 @@ function render() {
   const t = UI[lang];
   const isEkpal = window.location.hostname.toLowerCase().includes("ekpal");
   document.getElementById("brand-word").textContent = isEkpal ? "EKPAL" : "KINLYPAL";
-  document.getElementById("ft-buddy-links").innerHTML = BUDDY_PAGES.map((p) => `<a href="${p[0]}">${p[1]}</a>`).join("");
+  document.getElementById("ft-buddy-links").innerHTML = BUDDY_PAGES.map((p) => `<a href="${p[0]}">${p[1]}</a>`).join("") + `<a href="/blog">Blog</a>`;
   document.getElementById("ft-note").textContent = `© 2026 ${isEkpal ? "EkPal" : "KinlyPal"} — Strictly Non-Intimate, Non-Clinical Human Companion Platform · ${isEkpal ? "hello@ekpal.in" : "hello@kinlypal.com"} · +91 92175 45701`;
   document.getElementById("b-kicker").textContent = t.bKicker;
   document.getElementById("b-title").textContent = t.bTitle;

@@ -36,7 +36,7 @@ const UI_TEXT = {
       seniors: {
         tab: "Senior Citizens",
         title: "Senior Citizens & Aging Parents",
-        img: "/images/slide-1.jpg",
+        img: "/images/slide-1.webp",
         points: [
           "Park walks, temple darshan, newspaper reading, tea, and warm conversation",
           "Patient smartphone, WhatsApp, video-call, and UPI safety guidance",
@@ -47,7 +47,7 @@ const UI_TEXT = {
       adults: {
         tab: "Lonely & Relocating Adults",
         title: "Working Professionals & Newcomers",
-        img: "/images/slide-2.jpg",
+        img: "/images/slide-2.webp",
         points: [
           "Judgment-free voice or video listening calls when you want to feel heard",
           "Wedding shopping buddy, city orientation, and platonic event plus-one",
@@ -58,7 +58,7 @@ const UI_TEXT = {
       nri: {
         tab: "NRI & Outstation Families",
         title: "Families Caring from Abroad",
-        img: "/images/slide-3.jpg",
+        img: "/images/slide-3.webp",
         points: [
           "Arrange reliable hospital, temple, or home visits for parents from abroad",
           "Receive a prompt WhatsApp check-in and summary after every session",
@@ -164,7 +164,7 @@ const UI_TEXT = {
       seniors: {
         tab: "वरिष्ठ नागरिक",
         title: "वरिष्ठ नागरिक एवं बुजुर्ग माता-पिता",
-        img: "/images/slide-1.jpg",
+        img: "/images/slide-1.webp",
         points: [
           "पार्क वॉक, मंदिर दर्शन, अख़बार पढ़ना, चाय और आत्मीय बातचीत",
           "स्मार्टफ़ोन, व्हाट्सएप, वीडियो कॉल और UPI के सुरक्षित उपयोग में मदद",
@@ -175,7 +175,7 @@ const UI_TEXT = {
       adults: {
         tab: "अकेले व नए शहर के वयस्क",
         title: "वर्किंग प्रोफेशनल्स और नए शहर में आए लोग",
-        img: "/images/slide-2.jpg",
+        img: "/images/slide-2.webp",
         points: [
           "जब आप बिना किसी जजमेंट के किसी से दिल की बात कहना चाहें, तब शांत बातचीत",
           "शादी की शॉपिंग, शहर समझने और सामाजिक कार्यक्रमों में शालीन साथ",
@@ -186,7 +186,7 @@ const UI_TEXT = {
       nri: {
         tab: "एनआरआई और प्रवासी परिवार",
         title: "विदेश से माता-पिता की देखभाल",
-        img: "/images/slide-3.jpg",
+        img: "/images/slide-3.webp",
         points: [
           "विदेश से माता-पिता के लिए अस्पताल, मंदिर या होम विज़िट की भरोसेमंद बुकिंग",
           "हर विज़िट के बाद तुरंत व्हाट्सएप पर चेक-इन और संक्षिप्त विवरण",
@@ -409,12 +409,12 @@ function renderAll() {
 
   const cats = getCategories();
   const catThumbs = {
-    phone: "/images/cat-listening-1.jpg",
-    hospital: "/images/cat-hospital-1.jpg",
-    temple: "/images/cat-temple-1.jpg",
-    shopping: "/images/cat-shopping-1.jpg",
-    city: "/images/cat-city-1.jpg",
-    park: "/images/cat-elder-tech.jpg",
+    phone: "/images/cat-listening-1.webp",
+    hospital: "/images/cat-hospital-1.webp",
+    temple: "/images/cat-temple-1.webp",
+    shopping: "/images/cat-shopping-1.webp",
+    city: "/images/cat-city-1.webp",
+    park: "/images/cat-elder-tech.webp",
   };
   document.getElementById("catTitle").textContent = ui.catTitle;
   document.getElementById("catSubtitle").textContent = ui.catSubtitle;
@@ -423,7 +423,7 @@ function renderAll() {
       (c) => `
       <article class="card">
         <div class="cat-thumb-wrap">
-          <img src="${escapeHtml(catThumbs[c.prop] || "/images/cat-listening-1.jpg")}" alt="${escapeHtml(activeLang === "hi" ? c.titleHi : c.titleEn)}" loading="lazy" />
+          <img src="${escapeHtml(catThumbs[c.prop] || "/images/cat-listening-1.webp")}" alt="${escapeHtml(activeLang === "hi" ? c.titleHi : c.titleEn)}" loading="lazy" />
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span style="font-size:1.45rem;">${escapeHtml(c.icon || "🤝")}</span>
